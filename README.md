@@ -53,21 +53,27 @@ Le contenu du site s'édite dans le studio Sanity, servi par le site lui-même �
 
 ### Pages lues dans Sanity
 
-L'accueil, la page Projets et les études de cas (`/projets/<adresse>`) lisent leur contenu dans Sanity ; les autres pages suivront. Une section sans contenu ne s'affiche pas.
+Chaque page est un gabarit du design system rempli par Sanity (D-127) : le site affiche exactement les pages du Storybook, avec son propre contenu. L'accueil (`HomeTemplate`), la page Projets (`ProjectsTemplate`) et les études de cas (`ProjectTemplate`) sont branchés ; Services, À propos, Lab et Contact suivront (lot 2). Une section laissée vide dans le studio ne s'affiche pas.
 
-- **Publication** : une page publiée se met à jour dès qu'un document change (Live Content API), sans reconstruire le site. Une nouvelle étude de cas publiée après le dernier déploiement est rendue à la première visite.
+- **Où se remplit quoi** :
+  - **Réglages du site** : nom, disponibilité, contact, réseaux, rendez-vous, logos clients, en-tête et appel de la page Projets, pied de page.
+  - **Accueil** : chaque section, dans l'ordre de la page (héros, phrase d'intro, services, offres, projets, mur d'images, compétences, Lab, convictions, À propos, témoignages, assistant, appel de fin, autocollants).
+  - **Projets, Services, Lab, Témoignages, Catégories** : les collections. Les méga menus de l'en-tête se remplissent seuls avec les services (« En une ligne », « Picto du menu »), les offres, les projets choisis (« En une ligne ») et le Lab.
+- **Publication** : une page publiée se met à jour dès qu'un document change (Live Content API), sans reconstruire le site ; en filet de sécurité, chaque page se reconstruit au plus tard toutes les 5 minutes.
 - **Aperçu en direct** : outil « Aperçu » du studio. La page du site s'affiche à côté du formulaire, en mode brouillon ; un clic sur un texte ouvre son champ. Il demande le jeton `SANITY_API_READ_TOKEN` (droit Viewer) dans Vercel : sans lui, le site ne montre que le contenu publié. Quitter le mode brouillon hors du studio : `/api/draft-mode/disable`.
 
 ### Contenu de départ
 
-`sanity/seed/` contient un import de départ : le contenu d'exemple des pages du design system (réglages, six projets dont une étude de cas complète, services, témoignages, Lab, convictions), avec des visuels abstraits. Il se remplace au fil de l'eau dans le studio.
+`sanity/seed/` contient un import de départ : le contenu d'exemple des pages du design system (réglages, accueil complet, six projets dont une étude de cas complète, services, témoignages, Lab), avec des visuels abstraits. Il se remplace au fil de l'eau dans le studio.
 
 ```bash
 npx sanity login   # une fois, avec ton compte Sanity
-npm run seed       # importe sanity/seed dans le dataset production ; un document qui existe déjà n'est pas touché
+npm run seed       # régénère sanity/seed, l'emballe et l'importe ; un document qui existe déjà n'est pas touché
 ```
 
-Le fichier se régénère avec `node scripts/seed/build-seed.mjs` (le contenu est écrit dans ce script). Les réseaux et les logos clients ne sont pas dans l'import : à saisir avec les vrais liens et les vrais logos.
+Sans installer le site (pas de jeton GitHub) : depuis le dossier `sanity`, `tar -czf seed.tar.gz seed` puis `npx sanity@latest datasets import seed.tar.gz --project 91cstvku --dataset production --missing`. L'outil Sanity n'accepte pas un dossier : il faut l'archive.
+
+Le contenu est écrit dans `scripts/seed/build-seed.mjs`. Les réseaux, les logos clients, le portrait et le lien de rendez-vous ne sont pas dans l'import : à saisir avec les vrais.
 
 ## Mettre à jour le design system
 

@@ -9,5 +9,5 @@ Ce repo est le site de production de Fabien Michaud. Lire `README.md` avant tout
 - Le repo `Fhaaabile/wino-design-system` reste en lecture seule : aucune modification depuis ce projet.
 - Aucun secret dans le repo : jetons et clés vivent dans les variables d'environnement (local, Vercel).
 - Textes d'interface en français, casse de phrase, sans emoji ; vouvoiement quand on s'adresse au visiteur, tournures neutres ailleurs, « je » pour Fabien.
-- Sobriété : un geste fort par page au plus ; pas d'appel en plus du pied de page « Parlons-en » ; `prefers-reduced-motion` respecté.
+- Fidélité au design system : chaque page est le gabarit du paquet (`HomeTemplate`, `ProjectsTemplate`, `ProjectTemplate`… D-127) rempli par Sanity. Pas de mise en page refaite dans le site : un écart de mise en page se corrige dans le gabarit (repo `fm-design-system`), un écart de contenu dans Sanity. `prefers-reduced-motion` respecté.
 - Avant d'ouvrir une PR : `npm run typecheck` et `npm run build` doivent passer.

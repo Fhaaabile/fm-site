@@ -1,29 +1,7 @@
 /* Mise en page propre au site : la grille des pages, sur les tokens du design system. Les composants gardent leurs
    propres styles (paquet @fhaaabile/fm-design-system). */
 
-.site-main {
-  min-height: 60svh;
-}
-
-.site-page {
-  display: grid;
-  gap: var(--fm-space-12);
-  padding-block: calc(var(--fm-space-16) + var(--fm-control-height-l)) var(--fm-layout-section-y-desktop);
-  /* Même ligne d'alignement que l'en-tête et le pied de page. */
-  padding-inline: var(--fm-layout-content-x-desktop);
-}
-
-@media (max-width: 809.98px) {
-  .site-page {
-    padding-block-end: var(--fm-layout-section-y-mobile);
-    padding-inline: var(--fm-layout-content-x-mobile);
-  }
-}
-
-/* ---------- Pages lues dans Sanity (lot 1) : seulement ce que le décor des pages (Page, D-126) ne couvre pas ---------- */
-
-/* Lab de l'accueil : un média et sa légende par case du mur. */
-.site-lab-item { margin: 0; }
+/* ---------- Seulement ce que les gabarits du design system (D-127) ne couvrent pas ---------- */
 
 /* Plusieurs médias dans un chapitre : deux par ligne, une seule colonne sur mobile. */
 .site-case-media {
@@ -34,17 +12,4 @@
 
 @container fm-project-chapter (max-width: 809.98px) {
   .site-case-media { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Introduction du projet, en tête du premier chapitre. */
-.site-case-lead { color: var(--fm-color-fg-default); }
-
-/* Citation dans le texte d'un chapitre. */
-.site-case-quote {
-  margin: 0;
-  padding-inline-start: var(--fm-space-6);
-  border-inline-start: var(--fm-border-width-focus) solid var(--fm-color-accent-default);
-  color: var(--fm-color-fg-default);
-  font-family: var(--fm-font-family-serif);
-  font-style: italic;
 }

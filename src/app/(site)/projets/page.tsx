@@ -10,6 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const projects = await load<ProjectsQueryResult>(projectsQuery, { locale: 'fr' });
-  return <ProjectsView projects={projects} />;
+  const data = await load<ProjectsQueryResult>(projectsQuery, { locale: 'fr' });
+  return <ProjectsView data={data} />;
 }

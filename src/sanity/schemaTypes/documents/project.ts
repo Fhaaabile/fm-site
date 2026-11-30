@@ -36,6 +36,7 @@ export const project = defineType({
     defineField({ name: 'order', title: 'Ordre', description: 'Du plus petit au plus grand ; à défaut, l’année.', type: 'number', group: 'card' }),
 
     defineField({ name: 'intro', title: 'Introduction', type: 'localeText', group: 'hero' }),
+    defineField({ name: 'summary', title: 'En une ligne', description: 'Pour le menu de l’en-tête : « Une application bancaire qui rassure. »', type: 'localeString', group: 'hero' }),
     defineField({ name: 'role', title: 'Mon rôle', type: 'localeString', group: 'hero' }),
     defineField({ name: 'skills', title: 'Compétences mobilisées', type: 'array', group: 'hero', of: [defineArrayMember({ type: 'localeString' })] }),
     defineField({ name: 'tools', title: 'Outils', type: 'array', group: 'hero', of: [defineArrayMember({ type: 'string' })], options: { layout: 'tags' } }),
