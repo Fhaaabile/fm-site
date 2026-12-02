@@ -1,4 +1,4 @@
-import { chapter, keyFigure, link, seo, socialLink } from './objects/blocks';
+import { barChart, chapter, keyFigure, link, seo, socialLink } from './objects/blocks';
 import { localeBlocks, localeString, localeText } from './objects/locale';
 import { figure, projectMedia, video } from './objects/media';
 import { category, faq, lab, service, testimonial } from './documents/collections';
@@ -17,6 +17,7 @@ export const schemaTypes = [
   link,
   socialLink,
   keyFigure,
+  barChart,
   chapter,
   seo,
   // Documents

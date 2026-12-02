@@ -1,5 +1,6 @@
 // Petits objets réutilisés par les documents : liens, réseaux, chiffres clés, chapitres, SEO.
 import { BarChartIcon } from '@sanity/icons/BarChart';
+import { ChartUpwardIcon } from '@sanity/icons/ChartUpward';
 import { DocumentTextIcon } from '@sanity/icons/DocumentText';
 import { LinkIcon } from '@sanity/icons/Link';
 import { defineArrayMember, defineField, defineType } from 'sanity';
@@ -49,6 +50,38 @@ export const keyFigure = defineType({
   preview: { select: { title: 'value', subtitle: 'label.fr', media: 'media' } },
 });
 
+/** Graphique en barres d'un chapitre (MiniBarChart) : une seule série, la dernière barre mise en avant. */
+export const barChart = defineType({
+  name: 'barChart',
+  title: 'Graphique en barres',
+  type: 'object',
+  icon: ChartUpwardIcon,
+  fields: [
+    defineField({ name: 'title', title: 'Titre', description: 'Ce que mesurent les barres et sur quelle période : « Utilisateurs actifs par mois, en milliers (2025) ».', type: 'localeString', validation: (r) => r.required() }),
+    defineField({ name: 'unit', title: 'Unité', description: 'Ajoutée après chaque valeur, espace compris : « k », « % », « € ». Facultatif.', type: 'string', validation: (r) => r.max(6) }),
+    defineField({
+      name: 'points',
+      title: 'Barres',
+      description: 'Dans l’ordre de lecture, de gauche à droite.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'barChartPoint',
+          title: 'Barre',
+          fields: [
+            defineField({ name: 'label', title: 'Libellé', description: 'Jan., 2024, T1…', type: 'localeString', validation: (r) => r.required() }),
+            defineField({ name: 'value', title: 'Valeur', type: 'number', validation: (r) => r.required().min(0) }),
+          ],
+          preview: { select: { title: 'label.fr', subtitle: 'value' }, prepare: ({ title, subtitle }) => ({ title, subtitle: String(subtitle ?? '') }) },
+        }),
+      ],
+      validation: (r) => r.required().min(2).max(24),
+    }),
+  ],
+  preview: { select: { title: 'title.fr' }, prepare: ({ title }) => ({ title: title || 'Graphique', subtitle: 'Graphique en barres' }) },
+});
+
 /** Chapitre d'une étude de cas (ProjectChapter + ChapterNav). */
 export const chapter = defineType({
   name: 'chapter',
@@ -61,6 +94,7 @@ export const chapter = defineType({
     defineField({ name: 'body', title: 'Texte', type: 'localeBlocks' }),
     defineField({ name: 'media', title: 'Médias', type: 'array', of: [defineArrayMember({ type: 'projectMedia' })] }),
     defineField({ name: 'figures', title: 'Chiffres clés', description: 'Facultatif : un bandeau de chiffres à la fin du chapitre.', type: 'array', of: [defineArrayMember({ type: 'keyFigure' })], validation: (r) => r.max(4) }),
+    defineField({ name: 'chart', title: 'Graphique', description: 'Facultatif : un petit graphique en barres à la fin du chapitre (évolution d’un chiffre dans le temps).', type: 'barChart' }),
   ],
   preview: {
     select: { label: 'label.fr', title: 'title.fr', media: 'media.0.image' },

@@ -122,7 +122,8 @@ export const projectQuery = defineQuery(`*[_type == "project" && slug.current ==
     "title": ${t('title')},
     "body": ${t('body')},
     "media": media[]{ kind, ratio, framed, scrollZoom, "caption": ${t('caption')}, "image": ${image('image')}, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": ${t('label')} } },
-    "figures": figures[]{ value, "label": ${t('label')}, "description": ${t('description')} }
+    "figures": figures[]{ value, "label": ${t('label')}, "description": ${t('description')} },
+    "chart": chart{ "title": ${t('title')}, unit, "points": points[]{ "label": ${t('label')}, value } }
   },
   "testimonial": testimonial->{ "quote": ${t('quote')}, name, "role": ${t('role')}, company, "avatar": avatar.asset->url },
   "seo": seo{ "title": ${t('title')}, "description": ${t('description')}, "image": image.asset->url, noIndex },

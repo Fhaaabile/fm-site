@@ -1,7 +1,7 @@
 'use client';
 
 import { PortableText, type PortableTextComponents } from 'next-sanity';
-import { Avatar, KeyFigures, ProjectBrief, ProjectMedia, ProjectTemplate, TOOL_LOGOS, type ToolName } from '@fhaaabile/fm-design-system';
+import { Avatar, KeyFigures, MiniBarChart, ProjectBrief, ProjectMedia, ProjectTemplate, TOOL_LOGOS, type ToolName } from '@fhaaabile/fm-design-system';
 import { useChrome, useDisciplineBar, SiteFooter } from '@/components/SiteFrame';
 import { clean, img, list } from '@/sanity/clean';
 import type { ProjectQueryResult } from '@/sanity/sanity.types';
@@ -100,6 +100,8 @@ export function ProjectView({ project }: { project: Project }) {
       );
     });
     const chapterFigures = list(c.figures).map((f) => ({ value: clean(f.value), label: f.label, description: f.description ?? undefined }));
+    const unit = clean(c.chart?.unit);
+    const chartData = list(c.chart?.points).map((p) => ({ label: p.label, value: p.value ?? 0 }));
     return {
       id: `chapitre-${i + 1}`,
       index: String(i + 1).padStart(2, '0'),
@@ -111,6 +113,9 @@ export function ProjectView({ project }: { project: Project }) {
           {i === 0 && project.intro && <p className="fm-case-lead">{project.intro}</p>}
           {c.body && <PortableText value={c.body} components={RICH_TEXT} />}
           {chapterFigures.length > 0 && <KeyFigures columns={chapterFigures.length >= 4 ? 4 : chapterFigures.length === 3 ? 3 : 2} figures={chapterFigures} />}
+          {c.chart && chartData.length > 1 && (
+            <MiniBarChart title={c.chart.title} data={chartData} format={(v) => `${v.toLocaleString('fr-FR')}${unit ? ` ${unit}` : ''}`} />
+          )}
         </>
       ),
     };
