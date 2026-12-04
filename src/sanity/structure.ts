@@ -1,6 +1,8 @@
-// Barre latérale du studio : les réglages d'abord (document unique), puis le contenu dans l'ordre des pages.
+// Barre latérale du studio : les réglages et l'accueil d'abord (documents uniques), puis le contenu dans l'ordre des pages.
 import { CogIcon } from '@sanity/icons/Cog';
+import { HomeIcon } from '@sanity/icons/Home';
 import type { StructureResolver } from 'sanity/structure';
+import { HOME_ID } from './schemaTypes/documents/home';
 import { SETTINGS_ID } from './schemaTypes/documents/settings';
 
 const ordered = (S: Parameters<StructureResolver>[0], type: string, title: string) =>
@@ -11,6 +13,7 @@ export const structure: StructureResolver = (S) =>
     .title('Contenu')
     .items([
       S.listItem().title('Réglages du site').icon(CogIcon).id(SETTINGS_ID).child(S.document().schemaType('settings').documentId(SETTINGS_ID).title('Réglages du site')),
+      S.listItem().title('Accueil').icon(HomeIcon).id(HOME_ID).child(S.document().schemaType('home').documentId(HOME_ID).title('Accueil')),
       S.divider(),
       ordered(S, 'project', 'Projets'),
       ordered(S, 'lab', 'Lab'),

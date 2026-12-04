@@ -3,10 +3,11 @@ import { defineLocations, type PresentationPluginOptions } from 'sanity/presenta
 /** Où chaque document apparaît sur le site : l'outil Aperçu propose ces pages à côté du formulaire. */
 export const resolve: PresentationPluginOptions['resolve'] = {
   mainDocuments: [
-    { route: '/', filter: `_id == "settings"` },
+    { route: '/', filter: `_id == "home"` },
     { route: '/projets/:slug', filter: `_type == "project" && slug.current == $slug` },
   ],
   locations: {
+    home: defineLocations({ message: 'Contenu de l’accueil.', locations: [{ title: 'Accueil', href: '/' }] }),
     settings: defineLocations({
       message: 'Réglages communs à toutes les pages.',
       locations: [

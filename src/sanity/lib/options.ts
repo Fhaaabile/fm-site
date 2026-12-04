@@ -1,6 +1,6 @@
 // Listes fermées reprises des composants du design system : un choix fait dans le studio est toujours une
 // valeur que le composant sait afficher. À tenir à jour avec les types cités en commentaire.
-import { ANIMATED_ICON_NAMES } from '@fhaaabile/fm-design-system/data';
+import { ANIMATED_ICON_NAMES, FEATURE_ILLUSTRATION_NAMES, TEXTURED_SCENE_NAMES, TOOL_NAMES } from '@fhaaabile/fm-design-system/data';
 
 /** Langues du site. Le français est la langue de référence : il est obligatoire, l'anglais est conseillé. */
 export const LANGUAGES = [
@@ -53,4 +53,46 @@ export const RATIOS = [
   { title: '1:1', value: '1 / 1' },
   { title: '3:4', value: '3 / 4' },
   { title: '9:16', value: '9 / 16' },
+];
+
+/** Illustrations animées des cartes de fonctionnalité (FeatureIllustration). */
+export const FEATURE_ILLUSTRATIONS = FEATURE_ILLUSTRATION_NAMES.map((name) => ({ title: name, value: name }));
+
+/** Scènes texturées (TexturedIllustration) : démarche de l'accueil. */
+export const SCENES = TEXTURED_SCENE_NAMES.map((name) => ({ title: name, value: name }));
+
+/** Logos d'outils (ToolGrid). */
+export const TOOLS = TOOL_NAMES.map((name) => ({ title: name, value: name }));
+
+/** `StickerShape` (Sticker) ; « image » se déduit d'une image fournie. */
+export const STICKER_SHAPES = [
+  { title: 'Pastille', value: 'pill' },
+  { title: 'Rond', value: 'circle' },
+  { title: 'Étoile', value: 'burst' },
+  { title: 'Étiquette', value: 'rect' },
+];
+
+/** `StickerTone` (Sticker). */
+export const STICKER_TONES = [
+  { title: 'Accent (citron)', value: 'accent' },
+  { title: 'Secondaire', value: 'secondary' },
+  { title: 'Tertiaire', value: 'tertiary' },
+  { title: 'Papier', value: 'paper' },
+  { title: 'Encre', value: 'ink' },
+];
+
+/** Forme d'une image dans la phrase-manifeste (StatementMedia). */
+export const STATEMENT_SHAPES = [
+  { title: 'Arrondie', value: 'rounded' },
+  { title: 'Ronde', value: 'circle' },
+];
+
+/** Pictos fixes (méga menus, autocollants) : la liste de `content/icons.ts` du site. */
+export const PICTOS = ['compass', 'stack', 'cursor-click', 'magnifying-glass', 'pen-nib', 'chalkboard-teacher', 'flask', 'sparkle', 'palette', 'map-pin', 'heart', 'lightning', 'star', 'coffee', 'rocket', 'target', 'lightbulb', 'paint-brush', 'cube', 'globe'].map((name) => ({ title: name, value: name }));
+
+/** Familles de filtres de la page Projets (ProjectIndex `groups`), dans l'ordre d'affichage. */
+export const CATEGORY_FAMILIES = [
+  { title: 'Discipline', value: 'discipline' },
+  { title: 'Type', value: 'type' },
+  { title: 'Secteur', value: 'sector' },
 ];

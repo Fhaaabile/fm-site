@@ -81,6 +81,28 @@ export type Service = {
   _rev: string;
   title: LocaleString;
   description: LocaleText;
+  summary?: LocaleString;
+  menuIcon?:
+    | "compass"
+    | "stack"
+    | "cursor-click"
+    | "magnifying-glass"
+    | "pen-nib"
+    | "chalkboard-teacher"
+    | "flask"
+    | "sparkle"
+    | "palette"
+    | "map-pin"
+    | "heart"
+    | "lightning"
+    | "star"
+    | "coffee"
+    | "rocket"
+    | "target"
+    | "lightbulb"
+    | "paint-brush"
+    | "cube"
+    | "globe";
   details?: Array<
     {
       _key: string;
@@ -240,6 +262,7 @@ export type Category = {
   title: LocaleString;
   slug: Slug;
   swatch?: "accent" | "secondary" | "tertiary";
+  family?: "discipline" | "type" | "sector";
   order?: number;
 };
 
@@ -290,6 +313,7 @@ export type Project = {
   featured?: boolean;
   order?: number;
   intro?: LocaleText;
+  summary?: LocaleString;
   role?: LocaleString;
   skills?: Array<
     {
@@ -371,6 +395,276 @@ export type ProjectReference = {
   [internalGroqTypeReferenceTo]?: "project";
 };
 
+export type Home = {
+  _id: string;
+  _type: "home";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heroEyebrow?: LocaleString;
+  heroTitle?: LocaleString;
+  heroWords?: Array<
+    {
+      _key: string;
+    } & LocaleString
+  >;
+  heroIntro?: LocaleText;
+  heroMedia?: Figure;
+  heroCaption?: LocaleString;
+  statement?: Array<
+    | {
+        text?: LocaleString;
+        _type: "statementText";
+        _key: string;
+      }
+    | {
+        text?: LocaleString;
+        tone?: "lime" | "pink" | "blue" | "paper";
+        _type: "statementMark";
+        _key: string;
+      }
+    | {
+        image?: Figure;
+        shape?: "rounded" | "circle";
+        rotate?: number;
+        _type: "statementMedia";
+        _key: string;
+      }
+  >;
+  servicesHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  features?: Array<{
+    eyebrow?: LocaleString;
+    title: LocaleString;
+    description?: LocaleText;
+    illustration:
+      "inbox" | "insights" | "components" | "assistant" | "review" | "tokens";
+    _type: "featureCard";
+    _key: string;
+  }>;
+  steps?: Array<{
+    title: LocaleString;
+    text?: LocaleText;
+    tags?: Array<
+      {
+        _key: string;
+      } & LocaleString
+    >;
+    scene:
+      | "strategy"
+      | "research"
+      | "interface"
+      | "system"
+      | "workshop"
+      | "not-found"
+      | "empty";
+    _type: "processStep";
+    _key: string;
+  }>;
+  offersHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  offers?: Array<{
+    eyebrow?: LocaleString;
+    title: LocaleString;
+    description?: LocaleText;
+    deliverables?: Array<
+      {
+        _key: string;
+      } & LocaleString
+    >;
+    tone?: "lime" | "pink" | "blue" | "paper" | "ink";
+    _type: "offer";
+    _key: string;
+  }>;
+  projectsHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  featuredProjects?: Array<
+    {
+      _key: string;
+    } & ProjectReference
+  >;
+  portfolio?: Array<{
+    image: Figure;
+    ratio?: "16 / 9" | "16 / 10" | "4 / 3" | "1 / 1" | "3 / 4" | "9 / 16";
+    _type: "portfolioImage";
+    _key: string;
+  }>;
+  skillRows?: Array<{
+    items?: Array<{
+      label: LocaleString;
+      tone?: "lime" | "pink" | "blue" | "paper" | "ink";
+      _type: "skill";
+      _key: string;
+    }>;
+    _type: "skillRow";
+    _key: string;
+  }>;
+  labHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  labNotes?: Array<{
+    eyebrow?: LocaleString;
+    title: LocaleString;
+    description?: LocaleText;
+    tone?: "lime" | "pink" | "blue" | "paper" | "ink";
+    illustration?:
+      "inbox" | "insights" | "components" | "assistant" | "review" | "tokens";
+    href?: string;
+    _type: "labNote";
+    _key: string;
+  }>;
+  convictionsHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  manifesto?: Array<{
+    title: LocaleString;
+    description?: LocaleText;
+    _type: "belief";
+    _key: string;
+  }>;
+  aboutLabel?: LocaleString;
+  aboutStatement?: LocaleString;
+  aboutBio?: LocaleText;
+  aboutTagline?: LocaleString;
+  aboutPortrait?: Figure;
+  aboutFigures?: Array<
+    {
+      _key: string;
+    } & KeyFigure
+  >;
+  aboutClients?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  skillsHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  skills?: Array<
+    {
+      _key: string;
+    } & LocaleString
+  >;
+  toolsHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  tools?: Array<{
+    tool:
+      | "claude"
+      | "anthropic"
+      | "figma"
+      | "framer"
+      | "posthog"
+      | "notion"
+      | "miro"
+      | "webflow"
+      | "wix"
+      | "shopify"
+      | "linear"
+      | "sanity"
+      | "storybook"
+      | "chromatic"
+      | "github"
+      | "jira"
+      | "maze"
+      | "lottiefiles"
+      | "rive"
+      | "cursor"
+      | "warp"
+      | "gsap"
+      | "supabase"
+      | "vercel"
+      | "intercom"
+      | "hubspot"
+      | "xcode"
+      | "tailwind"
+      | "react"
+      | "vue"
+      | "nuxt"
+      | "codex"
+      | "openai"
+      | "adobe"
+      | "photoshop"
+      | "illustrator"
+      | "indesign"
+      | "midjourney"
+      | "slack"
+      | "lovable"
+      | "runway"
+      | "canva";
+    description?: LocaleString;
+    primary?: boolean;
+    _type: "aboutTool";
+    _key: string;
+  }>;
+  testimonialsHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  assistantHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  contact?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    note?: LocaleString;
+    action?: Link;
+  };
+  stickers?: Array<{
+    label?: LocaleString;
+    caption?: LocaleString;
+    image?: Figure;
+    shape?: "pill" | "circle" | "burst" | "rect";
+    tone?: "accent" | "secondary" | "tertiary" | "paper" | "ink";
+    icon?:
+      | "compass"
+      | "stack"
+      | "cursor-click"
+      | "magnifying-glass"
+      | "pen-nib"
+      | "chalkboard-teacher"
+      | "flask"
+      | "sparkle"
+      | "palette"
+      | "map-pin"
+      | "heart"
+      | "lightning"
+      | "star"
+      | "coffee"
+      | "rocket"
+      | "target"
+      | "lightbulb"
+      | "paint-brush"
+      | "cube"
+      | "globe";
+    rotate?: number;
+    x: number;
+    y: number;
+    _type: "sticker";
+    _key: string;
+  }>;
+};
+
 export type Settings = {
   _id: string;
   _type: "settings";
@@ -393,38 +687,21 @@ export type Settings = {
       _key: string;
     } & SocialLink
   >;
+  bookingUrl?: string;
   cta?: Link;
   availabilityStatus?: "available" | "limited" | "unavailable";
   availabilityLabel?: LocaleString;
   availabilityDetail?: LocaleString;
-  heroTitle?: LocaleString;
-  heroWords?: Array<
-    {
-      _key: string;
-    } & LocaleString
-  >;
-  heroIntro?: LocaleText;
-  featuredProjects?: Array<
-    {
-      _key: string;
-    } & ProjectReference
-  >;
-  skillRows?: Array<{
-    items?: Array<{
-      label: LocaleString;
-      tone?: "lime" | "pink" | "blue" | "paper" | "ink";
-      _type: "skill";
-      _key: string;
-    }>;
-    _type: "skillRow";
-    _key: string;
-  }>;
-  manifesto?: Array<{
-    title: LocaleString;
+  projectsHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
     description?: LocaleText;
-    _type: "belief";
-    _key: string;
-  }>;
+  };
+  projectsContact?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    note?: LocaleString;
+  };
   clients?: Array<{
     name: string;
     logo: {
@@ -466,6 +743,19 @@ export type Chapter = {
       _key: string;
     } & KeyFigure
   >;
+  chart?: BarChart;
+};
+
+export type BarChart = {
+  _type: "barChart";
+  title: LocaleString;
+  unit?: string;
+  points: Array<{
+    label: LocaleString;
+    value: number;
+    _type: "barChartPoint";
+    _key: string;
+  }>;
 };
 
 export type KeyFigure = {
@@ -656,8 +946,10 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | ProjectReference
+  | Home
   | Settings
   | Chapter
+  | BarChart
   | KeyFigure
   | SocialLink
   | SanityFileAssetReference
@@ -675,7 +967,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/queries.ts
 // Variable: settingsQuery
-// Query: *[_id == "settings"][0]{  name,  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),  "avatar": avatar{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  "disciplines": disciplines[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  city,  timeZone,  email,  socials[]{ network, "href": url },  "cta": cta{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },  "availability": { "status": availabilityStatus, "label": select($locale == "en" => coalesce(availabilityLabel.en, availabilityLabel.fr), availabilityLabel.fr), "detail": select($locale == "en" => coalesce(availabilityDetail.en, availabilityDetail.fr), availabilityDetail.fr) },  "footer": { "description": select($locale == "en" => coalesce(footerDescription.en, footerDescription.fr), footerDescription.fr), "columns": footerColumns[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "links": links[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href } } },  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex }}
+// Query: *[_id == "settings"][0]{  name,  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),  "avatar": avatar{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  "disciplines": disciplines[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  city,  timeZone,  email,  socials[]{ network, "href": url },  "cta": cta{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },  bookingUrl,  "projectsHeader": projectsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "projectsContact": projectsContact{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "note": select($locale == "en" => coalesce(note.en, note.fr), note.fr) },  "clients": clients[]{ name, "logo": logo.asset->url },  "menus": {    "services": *[_type == "service"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr), menuIcon },    "offers": *[_id == "home"][0].offers[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },    "projects": coalesce(*[_id == "home"][0].featuredProjects[]->{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }}, *[_type == "project" && featured == true] | order(order asc, year desc) {  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }})[0...3],    "projectCount": count(*[_type == "project" && defined(slug.current)]),    "firstYear": *[_type == "project" && defined(year)] | order(year asc)[0].year,    "lab": *[_type == "lab"] | order(order asc)[0...3]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "kind": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr), year, url, "cover": media.image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } }  },  "availability": { "status": availabilityStatus, "label": select($locale == "en" => coalesce(availabilityLabel.en, availabilityLabel.fr), availabilityLabel.fr), "detail": select($locale == "en" => coalesce(availabilityDetail.en, availabilityDetail.fr), availabilityDetail.fr) },  "footer": { "description": select($locale == "en" => coalesce(footerDescription.en, footerDescription.fr), footerDescription.fr), "columns": footerColumns[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "links": links[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href } } },  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex }}
 export type SettingsQueryResult =
   | {
       name: null;
@@ -687,6 +979,126 @@ export type SettingsQueryResult =
       email: null;
       socials: null;
       cta: null;
+      bookingUrl: null;
+      projectsHeader: null;
+      projectsContact: null;
+      clients: null;
+      menus: {
+        services: Array<{
+          title: string;
+          summary: string | null;
+          menuIcon:
+            | "chalkboard-teacher"
+            | "coffee"
+            | "compass"
+            | "cube"
+            | "cursor-click"
+            | "flask"
+            | "globe"
+            | "heart"
+            | "lightbulb"
+            | "lightning"
+            | "magnifying-glass"
+            | "map-pin"
+            | "paint-brush"
+            | "palette"
+            | "pen-nib"
+            | "rocket"
+            | "sparkle"
+            | "stack"
+            | "star"
+            | "target"
+            | null;
+        }>;
+        offers: Array<{
+          title: string;
+          description: string | null;
+        }> | null;
+        projects:
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: true;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: boolean | null;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>;
+        projectCount: number;
+        firstYear: string | null;
+        lab: Array<{
+          title: string;
+          kind: string | null;
+          year: string | null;
+          url: string | null;
+          cover: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+        }>;
+      };
       availability: {
         status: null;
         label: null;
@@ -708,6 +1120,126 @@ export type SettingsQueryResult =
       email: null;
       socials: null;
       cta: null;
+      bookingUrl: null;
+      projectsHeader: null;
+      projectsContact: null;
+      clients: null;
+      menus: {
+        services: Array<{
+          title: string;
+          summary: string | null;
+          menuIcon:
+            | "chalkboard-teacher"
+            | "coffee"
+            | "compass"
+            | "cube"
+            | "cursor-click"
+            | "flask"
+            | "globe"
+            | "heart"
+            | "lightbulb"
+            | "lightning"
+            | "magnifying-glass"
+            | "map-pin"
+            | "paint-brush"
+            | "palette"
+            | "pen-nib"
+            | "rocket"
+            | "sparkle"
+            | "stack"
+            | "star"
+            | "target"
+            | null;
+        }>;
+        offers: Array<{
+          title: string;
+          description: string | null;
+        }> | null;
+        projects:
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: true;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: boolean | null;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>;
+        projectCount: number;
+        firstYear: string | null;
+        lab: Array<{
+          title: string;
+          kind: string | null;
+          year: string | null;
+          url: string | null;
+          cover: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+        }>;
+      };
       availability: {
         status: null;
         label: null;
@@ -725,6 +1257,151 @@ export type SettingsQueryResult =
       } | null;
     }
   | {
+      name: null;
+      role: null;
+      avatar: null;
+      disciplines: null;
+      city: null;
+      timeZone: null;
+      email: null;
+      socials: null;
+      cta: null;
+      bookingUrl: null;
+      projectsHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      projectsContact: null;
+      clients: null;
+      menus: {
+        services: Array<{
+          title: string;
+          summary: string | null;
+          menuIcon:
+            | "chalkboard-teacher"
+            | "coffee"
+            | "compass"
+            | "cube"
+            | "cursor-click"
+            | "flask"
+            | "globe"
+            | "heart"
+            | "lightbulb"
+            | "lightning"
+            | "magnifying-glass"
+            | "map-pin"
+            | "paint-brush"
+            | "palette"
+            | "pen-nib"
+            | "rocket"
+            | "sparkle"
+            | "stack"
+            | "star"
+            | "target"
+            | null;
+        }>;
+        offers: Array<{
+          title: string;
+          description: string | null;
+        }> | null;
+        projects:
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: true;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: boolean | null;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>;
+        projectCount: number;
+        firstYear: string | null;
+        lab: Array<{
+          title: string;
+          kind: string | null;
+          year: string | null;
+          url: string | null;
+          cover: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+        }>;
+      };
+      availability: {
+        status: null;
+        label: null;
+        detail: null;
+      };
+      footer: {
+        description: null;
+        columns: null;
+      };
+      seo: null;
+    }
+  | {
       name: string | null;
       role: null;
       avatar: null;
@@ -734,6 +1411,126 @@ export type SettingsQueryResult =
       email: null;
       socials: null;
       cta: null;
+      bookingUrl: null;
+      projectsHeader: null;
+      projectsContact: null;
+      clients: null;
+      menus: {
+        services: Array<{
+          title: string;
+          summary: string | null;
+          menuIcon:
+            | "chalkboard-teacher"
+            | "coffee"
+            | "compass"
+            | "cube"
+            | "cursor-click"
+            | "flask"
+            | "globe"
+            | "heart"
+            | "lightbulb"
+            | "lightning"
+            | "magnifying-glass"
+            | "map-pin"
+            | "paint-brush"
+            | "palette"
+            | "pen-nib"
+            | "rocket"
+            | "sparkle"
+            | "stack"
+            | "star"
+            | "target"
+            | null;
+        }>;
+        offers: Array<{
+          title: string;
+          description: string | null;
+        }> | null;
+        projects:
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: true;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: boolean | null;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>;
+        projectCount: number;
+        firstYear: string | null;
+        lab: Array<{
+          title: string;
+          kind: string | null;
+          year: string | null;
+          url: string | null;
+          cover: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+        }>;
+      };
       availability: {
         status: null;
         label: null;
@@ -761,6 +1558,126 @@ export type SettingsQueryResult =
       email: null;
       socials: null;
       cta: null;
+      bookingUrl: null;
+      projectsHeader: null;
+      projectsContact: null;
+      clients: null;
+      menus: {
+        services: Array<{
+          title: string;
+          summary: string | null;
+          menuIcon:
+            | "chalkboard-teacher"
+            | "coffee"
+            | "compass"
+            | "cube"
+            | "cursor-click"
+            | "flask"
+            | "globe"
+            | "heart"
+            | "lightbulb"
+            | "lightning"
+            | "magnifying-glass"
+            | "map-pin"
+            | "paint-brush"
+            | "palette"
+            | "pen-nib"
+            | "rocket"
+            | "sparkle"
+            | "stack"
+            | "star"
+            | "target"
+            | null;
+        }>;
+        offers: Array<{
+          title: string;
+          description: string | null;
+        }> | null;
+        projects:
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: true;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: boolean | null;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>;
+        projectCount: number;
+        firstYear: string | null;
+        lab: Array<{
+          title: string;
+          kind: string | null;
+          year: string | null;
+          url: string | null;
+          cover: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+        }>;
+      };
       availability: {
         status: null;
         label: null;
@@ -794,6 +1711,137 @@ export type SettingsQueryResult =
         label: string;
         href: string;
       } | null;
+      bookingUrl: string | null;
+      projectsHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      projectsContact: {
+        label: string | null;
+        title: string | null;
+        note: string | null;
+      } | null;
+      clients: Array<{
+        name: string;
+        logo: string | null;
+      }> | null;
+      menus: {
+        services: Array<{
+          title: string;
+          summary: string | null;
+          menuIcon:
+            | "chalkboard-teacher"
+            | "coffee"
+            | "compass"
+            | "cube"
+            | "cursor-click"
+            | "flask"
+            | "globe"
+            | "heart"
+            | "lightbulb"
+            | "lightning"
+            | "magnifying-glass"
+            | "map-pin"
+            | "paint-brush"
+            | "palette"
+            | "pen-nib"
+            | "rocket"
+            | "sparkle"
+            | "stack"
+            | "star"
+            | "target"
+            | null;
+        }>;
+        offers: Array<{
+          title: string;
+          description: string | null;
+        }> | null;
+        projects:
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: true;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>
+          | Array<{
+              title: string;
+              summary: string | null;
+              slug: string;
+              href: string;
+              client: string | null;
+              clientLogo: string | null;
+              year: string | null;
+              featured: boolean | null;
+              intro: string | null;
+              skills: Array<string> | null;
+              cover: {
+                src: string | null;
+                alt: string | null;
+                lqip: string | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              };
+              coverRatio:
+                | "1 / 1"
+                | "16 / 10"
+                | "16 / 9"
+                | "3 / 4"
+                | "4 / 3"
+                | "9 / 16"
+                | null;
+              categories: Array<{
+                label: string;
+                swatch: "accent" | "secondary" | "tertiary" | null;
+                slug: string;
+                family: "discipline" | "sector" | "type" | null;
+                order: number | null;
+              }> | null;
+            }>;
+        projectCount: number;
+        firstYear: string | null;
+        lab: Array<{
+          title: string;
+          kind: string | null;
+          year: string | null;
+          url: string | null;
+          cover: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+        }>;
+      };
       availability: {
         status: "available" | "limited" | "unavailable" | null;
         label: string | null;
@@ -820,65 +1868,17 @@ export type SettingsQueryResult =
 
 // Source: src/sanity/queries.ts
 // Variable: homeQuery
-// Query: *[_id == "settings"][0]{  "title": select($locale == "en" => coalesce(heroTitle.en, heroTitle.fr), heroTitle.fr),  "words": heroWords[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "intro": select($locale == "en" => coalesce(heroIntro.en, heroIntro.fr), heroIntro.fr),  "projects": coalesce(featuredProjects[]->{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }}, *[_type == "project" && featured == true] | order(order asc, year desc) {  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }}),  "latest": *[_type == "project" && defined(slug.current)] | order(order asc, year desc)[0...3] {  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }},  "skillRows": skillRows[]{ "items": items[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), tone } }.items,  "manifesto": manifesto[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "clients": clients[]{ name, "logo": logo.asset->url },  "services": *[_type == "service"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "details": details[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, icon, "preview": preview{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },  "testimonials": *[_type == "testimonial"] | order(order asc){ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },  "lab": *[_type == "lab"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "kind": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr), year, tone, url, "media": media{ kind, ratio, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } } },  "faq": *[_type == "faq"] | order(order asc){ "title": select($locale == "en" => coalesce(question.en, question.fr), question.fr), "content": select($locale == "en" => coalesce(answer.en, answer.fr), answer.fr), topic }}
+// Query: *[_id == "home"][0]{  "eyebrow": select($locale == "en" => coalesce(heroEyebrow.en, heroEyebrow.fr), heroEyebrow.fr),  "title": select($locale == "en" => coalesce(heroTitle.en, heroTitle.fr), heroTitle.fr),  "words": heroWords[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "intro": select($locale == "en" => coalesce(heroIntro.en, heroIntro.fr), heroIntro.fr),  "heroMedia": heroMedia{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  "heroCaption": select($locale == "en" => coalesce(heroCaption.en, heroCaption.fr), heroCaption.fr),  "statement": statement[]{ _type, _key, "text": select($locale == "en" => coalesce(text.en, text.fr), text.fr), tone, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, shape, rotate },  "servicesHeader": servicesHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "services": *[_type == "service"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "details": details[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, icon, "preview": preview{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },  "features": features[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), illustration },  "steps": steps[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "text": select($locale == "en" => coalesce(text.en, text.fr), text.fr), "tags": tags[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, scene },  "offersHeader": offersHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "offers": offers[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "deliverables": deliverables[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, tone },  "projectsHeader": projectsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "projects": coalesce(featuredProjects[]->{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }}, *[_type == "project" && featured == true] | order(order asc, year desc) {  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }}),  "latest": *[_type == "project" && defined(slug.current)] | order(order asc, year desc)[0...3] {  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }},  "portfolio": portfolio[]{ "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, ratio },  "skillRows": skillRows[]{ "items": items[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), tone } }.items,  "labHeader": labHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "lab": *[_type == "lab"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "kind": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr), year, tone, url, "media": media{ kind, ratio, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } } },  "labNotes": labNotes[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), tone, illustration, href },  "convictionsHeader": convictionsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "manifesto": manifesto[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "about": {    "label": select($locale == "en" => coalesce(aboutLabel.en, aboutLabel.fr), aboutLabel.fr),    "statement": select($locale == "en" => coalesce(aboutStatement.en, aboutStatement.fr), aboutStatement.fr),    "bio": select($locale == "en" => coalesce(aboutBio.en, aboutBio.fr), aboutBio.fr),    "tagline": select($locale == "en" => coalesce(aboutTagline.en, aboutTagline.fr), aboutTagline.fr),    "portrait": aboutPortrait{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },    "figures": aboutFigures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "media": media{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },    "clients": aboutClients{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },    "skillsHeader": skillsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },    "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,    "toolsHeader": toolsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },    "tools": tools[]{ tool, "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), primary }  },  "testimonialsHeader": testimonialsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "testimonials": *[_type == "testimonial"] | order(order asc){ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },  "assistantHeader": assistantHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "contact": contact{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "note": select($locale == "en" => coalesce(note.en, note.fr), note.fr), "action": action{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href } },  "stickers": stickers[]{ _key, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "caption": select($locale == "en" => coalesce(caption.en, caption.fr), caption.fr), "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, shape, tone, icon, rotate, x, y }}
 export type HomeQueryResult =
   | {
+      eyebrow: null;
       title: null;
       words: null;
       intro: null;
-      projects: Array<{
-        title: string;
-        slug: string;
-        href: string;
-        client: string | null;
-        clientLogo: string | null;
-        year: string | null;
-        featured: true;
-        intro: string | null;
-        skills: Array<string> | null;
-        cover: {
-          src: string | null;
-          alt: string | null;
-          lqip: string | null;
-          hotspot: SanityImageHotspot | null;
-          crop: SanityImageCrop | null;
-        };
-        coverRatio:
-          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
-        categories: Array<{
-          label: string;
-          swatch: "accent" | "secondary" | "tertiary" | null;
-          slug: string;
-        }> | null;
-      }>;
-      latest: Array<{
-        title: string;
-        slug: string;
-        href: string;
-        client: string | null;
-        clientLogo: string | null;
-        year: string | null;
-        featured: boolean | null;
-        intro: string | null;
-        skills: Array<string> | null;
-        cover: {
-          src: string | null;
-          alt: string | null;
-          lqip: string | null;
-          hotspot: SanityImageHotspot | null;
-          crop: SanityImageCrop | null;
-        };
-        coverRatio:
-          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
-        categories: Array<{
-          label: string;
-          swatch: "accent" | "secondary" | "tertiary" | null;
-          slug: string;
-        }> | null;
-      }>;
-      skillRows: null;
-      manifesto: null;
-      clients: null;
+      heroMedia: null;
+      heroCaption: null;
+      statement: null;
+      servicesHeader: null;
       services: Array<{
         title: string;
         description: string;
@@ -978,13 +1978,70 @@ export type HomeQueryResult =
           crop: SanityImageCrop | null;
         } | null;
       }>;
-      testimonials: Array<{
-        quote: string;
-        name: string;
-        role: string;
-        company: string;
-        avatar: string | null;
+      features: null;
+      steps: null;
+      offersHeader: null;
+      offers: null;
+      projectsHeader: null;
+      projects: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: true;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
       }>;
+      latest: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: boolean | null;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
+      }>;
+      portfolio: null;
+      skillRows: null;
+      labHeader: null;
       lab: Array<{
         title: string;
         kind: string | null;
@@ -1015,36 +2072,696 @@ export type HomeQueryResult =
           } | null;
         };
       }>;
-      faq: Array<{
-        title: string;
-        content: Array<{
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?: "blockquote" | "h3" | "normal";
-          listItem?: "bullet" | "number";
-          markDefs?: Array<{
-            href?: string;
-            _type: "link";
-            _key: string;
-          }>;
-          level?: number;
-          _type: "block";
-          _key: string;
-        }>;
-        topic: "assistant" | "collaboration" | "pricing" | "process" | null;
+      labNotes: null;
+      convictionsHeader: null;
+      manifesto: null;
+      about: {
+        label: null;
+        statement: null;
+        bio: null;
+        tagline: null;
+        portrait: null;
+        figures: null;
+        clients: null;
+        skillsHeader: null;
+        skills: null;
+        toolsHeader: null;
+        tools: null;
+      };
+      testimonialsHeader: null;
+      testimonials: Array<{
+        quote: string;
+        name: string;
+        role: string;
+        company: string;
+        avatar: string | null;
       }>;
+      assistantHeader: null;
+      contact: null;
+      stickers: null;
     }
   | {
+      eyebrow: null;
+      title: null;
+      words: null;
+      intro: null;
+      heroMedia: null;
+      heroCaption: null;
+      statement: null;
+      servicesHeader: null;
+      services: Array<{
+        title: string;
+        description: string;
+        details: Array<string> | null;
+        icon:
+          | "arrow-counter-clockwise"
+          | "arrow-down"
+          | "arrow-elbow-down-left"
+          | "arrow-left"
+          | "arrow-right"
+          | "arrow-square-out"
+          | "arrow-up-right"
+          | "arrow-up"
+          | "arrows-in-line-horizontal"
+          | "arrows-out-line-horizontal"
+          | "assistant-bread"
+          | "assistant-chat"
+          | "assistant-flame"
+          | "asterisk"
+          | "behance-logo"
+          | "briefcase"
+          | "calendar-blank"
+          | "caret-down"
+          | "caret-left"
+          | "caret-right"
+          | "caret-up"
+          | "chalkboard-teacher"
+          | "chat-circle-dots"
+          | "chat-circle"
+          | "check-circle"
+          | "check"
+          | "code"
+          | "compass"
+          | "copy"
+          | "corners-in"
+          | "cube"
+          | "cursor-click"
+          | "desktop"
+          | "dribbble-logo"
+          | "envelope-simple"
+          | "export"
+          | "eye-closed"
+          | "eye-slash"
+          | "eye"
+          | "eyes"
+          | "figma-logo"
+          | "flag-banner-fold"
+          | "flask"
+          | "framer-logo"
+          | "github-logo"
+          | "globe"
+          | "heart"
+          | "house-chimney"
+          | "house"
+          | "info"
+          | "instagram-logo"
+          | "kanban"
+          | "link"
+          | "linkedin-logo"
+          | "list"
+          | "magnifying-glass"
+          | "map-pin"
+          | "megaphone"
+          | "minus"
+          | "moon"
+          | "notion-logo"
+          | "palette"
+          | "paper-plane-tilt"
+          | "pen-nib"
+          | "pen"
+          | "pencil-simple"
+          | "pencil"
+          | "plus"
+          | "push-pin"
+          | "rows"
+          | "share-network"
+          | "sliders-horizontal"
+          | "snail"
+          | "sparkle"
+          | "squares-four"
+          | "stack"
+          | "sun"
+          | "translate"
+          | "trash"
+          | "trend-up"
+          | "user-circle"
+          | "user"
+          | "users-three"
+          | "warning-circle"
+          | "x"
+          | null;
+        preview: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        } | null;
+      }>;
+      features: null;
+      steps: null;
+      offersHeader: null;
+      offers: null;
+      projectsHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      projects: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: true;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
+      }>;
+      latest: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: boolean | null;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
+      }>;
+      portfolio: null;
+      skillRows: null;
+      labHeader: null;
+      lab: Array<{
+        title: string;
+        kind: string | null;
+        year: string | null;
+        tone: "blue" | "ink" | "lime" | "paper" | "pink" | null;
+        url: string | null;
+        media: {
+          kind: "image" | "video";
+          ratio:
+            | "1 / 1"
+            | "16 / 10"
+            | "16 / 9"
+            | "3 / 4"
+            | "4 / 3"
+            | "9 / 16"
+            | null;
+          image: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+          video: {
+            src: string | null;
+            poster: string | null;
+            label: string;
+          } | null;
+        };
+      }>;
+      labNotes: null;
+      convictionsHeader: null;
+      manifesto: null;
+      about: {
+        label: null;
+        statement: null;
+        bio: null;
+        tagline: null;
+        portrait: null;
+        figures: null;
+        clients: null;
+        skillsHeader: null;
+        skills: null;
+        toolsHeader: null;
+        tools: null;
+      };
+      testimonialsHeader: null;
+      testimonials: Array<{
+        quote: string;
+        name: string;
+        role: string;
+        company: string;
+        avatar: string | null;
+      }>;
+      assistantHeader: null;
+      contact: null;
+      stickers: null;
+    }
+  | {
+      eyebrow: null;
+      title: null;
+      words: null;
+      intro: null;
+      heroMedia: null;
+      heroCaption: null;
+      statement: null;
+      servicesHeader: null;
+      services: Array<{
+        title: string;
+        description: string;
+        details: Array<string> | null;
+        icon:
+          | "arrow-counter-clockwise"
+          | "arrow-down"
+          | "arrow-elbow-down-left"
+          | "arrow-left"
+          | "arrow-right"
+          | "arrow-square-out"
+          | "arrow-up-right"
+          | "arrow-up"
+          | "arrows-in-line-horizontal"
+          | "arrows-out-line-horizontal"
+          | "assistant-bread"
+          | "assistant-chat"
+          | "assistant-flame"
+          | "asterisk"
+          | "behance-logo"
+          | "briefcase"
+          | "calendar-blank"
+          | "caret-down"
+          | "caret-left"
+          | "caret-right"
+          | "caret-up"
+          | "chalkboard-teacher"
+          | "chat-circle-dots"
+          | "chat-circle"
+          | "check-circle"
+          | "check"
+          | "code"
+          | "compass"
+          | "copy"
+          | "corners-in"
+          | "cube"
+          | "cursor-click"
+          | "desktop"
+          | "dribbble-logo"
+          | "envelope-simple"
+          | "export"
+          | "eye-closed"
+          | "eye-slash"
+          | "eye"
+          | "eyes"
+          | "figma-logo"
+          | "flag-banner-fold"
+          | "flask"
+          | "framer-logo"
+          | "github-logo"
+          | "globe"
+          | "heart"
+          | "house-chimney"
+          | "house"
+          | "info"
+          | "instagram-logo"
+          | "kanban"
+          | "link"
+          | "linkedin-logo"
+          | "list"
+          | "magnifying-glass"
+          | "map-pin"
+          | "megaphone"
+          | "minus"
+          | "moon"
+          | "notion-logo"
+          | "palette"
+          | "paper-plane-tilt"
+          | "pen-nib"
+          | "pen"
+          | "pencil-simple"
+          | "pencil"
+          | "plus"
+          | "push-pin"
+          | "rows"
+          | "share-network"
+          | "sliders-horizontal"
+          | "snail"
+          | "sparkle"
+          | "squares-four"
+          | "stack"
+          | "sun"
+          | "translate"
+          | "trash"
+          | "trend-up"
+          | "user-circle"
+          | "user"
+          | "users-three"
+          | "warning-circle"
+          | "x"
+          | null;
+        preview: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        } | null;
+      }>;
+      features: null;
+      steps: null;
+      offersHeader: null;
+      offers: null;
+      projectsHeader: null;
+      projects: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: true;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
+      }>;
+      latest: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: boolean | null;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
+      }>;
+      portfolio: null;
+      skillRows: null;
+      labHeader: null;
+      lab: Array<{
+        title: string;
+        kind: string | null;
+        year: string | null;
+        tone: "blue" | "ink" | "lime" | "paper" | "pink" | null;
+        url: string | null;
+        media: {
+          kind: "image" | "video";
+          ratio:
+            | "1 / 1"
+            | "16 / 10"
+            | "16 / 9"
+            | "3 / 4"
+            | "4 / 3"
+            | "9 / 16"
+            | null;
+          image: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+          video: {
+            src: string | null;
+            poster: string | null;
+            label: string;
+          } | null;
+        };
+      }>;
+      labNotes: null;
+      convictionsHeader: null;
+      manifesto: null;
+      about: {
+        label: null;
+        statement: null;
+        bio: null;
+        tagline: null;
+        portrait: null;
+        figures: null;
+        clients: null;
+        skillsHeader: null;
+        skills: Array<string> | null;
+        toolsHeader: null;
+        tools: Array<null> | null;
+      };
+      testimonialsHeader: null;
+      testimonials: Array<{
+        quote: string;
+        name: string;
+        role: string;
+        company: string;
+        avatar: string | null;
+      }>;
+      assistantHeader: null;
+      contact: null;
+      stickers: null;
+    }
+  | {
+      eyebrow: string | null;
       title: string | null;
       words: Array<string> | null;
       intro: string | null;
+      heroMedia: {
+        src: string | null;
+        alt: string | null;
+        lqip: string | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+      } | null;
+      heroCaption: string | null;
+      statement: Array<
+        | {
+            _type: "statementMark";
+            _key: string;
+            text: string | null;
+            tone: "blue" | "lime" | "paper" | "pink" | null;
+            image: null;
+            shape: null;
+            rotate: null;
+          }
+        | {
+            _type: "statementMedia";
+            _key: string;
+            text: null;
+            tone: null;
+            image: {
+              src: string | null;
+              alt: string | null;
+              lqip: string | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+            } | null;
+            shape: "circle" | "rounded" | null;
+            rotate: number | null;
+          }
+        | {
+            _type: "statementText";
+            _key: string;
+            text: string | null;
+            tone: null;
+            image: null;
+            shape: null;
+            rotate: null;
+          }
+      > | null;
+      servicesHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      services: Array<{
+        title: string;
+        description: string;
+        details: Array<string> | null;
+        icon:
+          | "arrow-counter-clockwise"
+          | "arrow-down"
+          | "arrow-elbow-down-left"
+          | "arrow-left"
+          | "arrow-right"
+          | "arrow-square-out"
+          | "arrow-up-right"
+          | "arrow-up"
+          | "arrows-in-line-horizontal"
+          | "arrows-out-line-horizontal"
+          | "assistant-bread"
+          | "assistant-chat"
+          | "assistant-flame"
+          | "asterisk"
+          | "behance-logo"
+          | "briefcase"
+          | "calendar-blank"
+          | "caret-down"
+          | "caret-left"
+          | "caret-right"
+          | "caret-up"
+          | "chalkboard-teacher"
+          | "chat-circle-dots"
+          | "chat-circle"
+          | "check-circle"
+          | "check"
+          | "code"
+          | "compass"
+          | "copy"
+          | "corners-in"
+          | "cube"
+          | "cursor-click"
+          | "desktop"
+          | "dribbble-logo"
+          | "envelope-simple"
+          | "export"
+          | "eye-closed"
+          | "eye-slash"
+          | "eye"
+          | "eyes"
+          | "figma-logo"
+          | "flag-banner-fold"
+          | "flask"
+          | "framer-logo"
+          | "github-logo"
+          | "globe"
+          | "heart"
+          | "house-chimney"
+          | "house"
+          | "info"
+          | "instagram-logo"
+          | "kanban"
+          | "link"
+          | "linkedin-logo"
+          | "list"
+          | "magnifying-glass"
+          | "map-pin"
+          | "megaphone"
+          | "minus"
+          | "moon"
+          | "notion-logo"
+          | "palette"
+          | "paper-plane-tilt"
+          | "pen-nib"
+          | "pen"
+          | "pencil-simple"
+          | "pencil"
+          | "plus"
+          | "push-pin"
+          | "rows"
+          | "share-network"
+          | "sliders-horizontal"
+          | "snail"
+          | "sparkle"
+          | "squares-four"
+          | "stack"
+          | "sun"
+          | "translate"
+          | "trash"
+          | "trend-up"
+          | "user-circle"
+          | "user"
+          | "users-three"
+          | "warning-circle"
+          | "x"
+          | null;
+        preview: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        } | null;
+      }>;
+      features: Array<{
+        eyebrow: string | null;
+        title: string;
+        description: string | null;
+        illustration:
+          | "assistant"
+          | "components"
+          | "inbox"
+          | "insights"
+          | "review"
+          | "tokens";
+      }> | null;
+      steps: Array<{
+        title: string;
+        text: string | null;
+        tags: Array<string> | null;
+        scene:
+          | "empty"
+          | "interface"
+          | "not-found"
+          | "research"
+          | "strategy"
+          | "system"
+          | "workshop";
+      }> | null;
+      offersHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      offers: Array<{
+        eyebrow: string | null;
+        title: string;
+        description: string | null;
+        deliverables: Array<string> | null;
+        tone: "blue" | "ink" | "lime" | "paper" | "pink" | null;
+      }> | null;
+      projectsHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
       projects:
         | Array<{
             title: string;
+            summary: string | null;
             slug: string;
             href: string;
             client: string | null;
@@ -1072,10 +2789,13 @@ export type HomeQueryResult =
               label: string;
               swatch: "accent" | "secondary" | "tertiary" | null;
               slug: string;
+              family: "discipline" | "sector" | "type" | null;
+              order: number | null;
             }> | null;
           }>
         | Array<{
             title: string;
+            summary: string | null;
             slug: string;
             href: string;
             client: string | null;
@@ -1103,10 +2823,13 @@ export type HomeQueryResult =
               label: string;
               swatch: "accent" | "secondary" | "tertiary" | null;
               slug: string;
+              family: "discipline" | "sector" | "type" | null;
+              order: number | null;
             }> | null;
           }>;
       latest: Array<{
         title: string;
+        summary: string | null;
         slug: string;
         href: string;
         client: string | null;
@@ -1128,126 +2851,30 @@ export type HomeQueryResult =
           label: string;
           swatch: "accent" | "secondary" | "tertiary" | null;
           slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
         }> | null;
       }>;
-      skillRows: Array<Array<{
-        label: string;
-        tone: "blue" | "ink" | "lime" | "paper" | "pink" | null;
-      }> | null> | null;
-      manifesto: Array<{
-        title: string;
-        description: string | null;
-      }> | null;
-      clients: Array<{
-        name: string;
-        logo: string | null;
-      }> | null;
-      services: Array<{
-        title: string;
-        description: string;
-        details: Array<string> | null;
-        icon:
-          | "arrow-counter-clockwise"
-          | "arrow-down"
-          | "arrow-elbow-down-left"
-          | "arrow-left"
-          | "arrow-right"
-          | "arrow-square-out"
-          | "arrow-up-right"
-          | "arrow-up"
-          | "arrows-in-line-horizontal"
-          | "arrows-out-line-horizontal"
-          | "assistant-bread"
-          | "assistant-chat"
-          | "assistant-flame"
-          | "asterisk"
-          | "behance-logo"
-          | "briefcase"
-          | "calendar-blank"
-          | "caret-down"
-          | "caret-left"
-          | "caret-right"
-          | "caret-up"
-          | "chalkboard-teacher"
-          | "chat-circle-dots"
-          | "chat-circle"
-          | "check-circle"
-          | "check"
-          | "code"
-          | "compass"
-          | "copy"
-          | "corners-in"
-          | "cube"
-          | "cursor-click"
-          | "desktop"
-          | "dribbble-logo"
-          | "envelope-simple"
-          | "export"
-          | "eye-closed"
-          | "eye-slash"
-          | "eye"
-          | "eyes"
-          | "figma-logo"
-          | "flag-banner-fold"
-          | "flask"
-          | "framer-logo"
-          | "github-logo"
-          | "globe"
-          | "heart"
-          | "house-chimney"
-          | "house"
-          | "info"
-          | "instagram-logo"
-          | "kanban"
-          | "link"
-          | "linkedin-logo"
-          | "list"
-          | "magnifying-glass"
-          | "map-pin"
-          | "megaphone"
-          | "minus"
-          | "moon"
-          | "notion-logo"
-          | "palette"
-          | "paper-plane-tilt"
-          | "pen-nib"
-          | "pen"
-          | "pencil-simple"
-          | "pencil"
-          | "plus"
-          | "push-pin"
-          | "rows"
-          | "share-network"
-          | "sliders-horizontal"
-          | "snail"
-          | "sparkle"
-          | "squares-four"
-          | "stack"
-          | "sun"
-          | "translate"
-          | "trash"
-          | "trend-up"
-          | "user-circle"
-          | "user"
-          | "users-three"
-          | "warning-circle"
-          | "x"
-          | null;
-        preview: {
+      portfolio: Array<{
+        image: {
           src: string | null;
           alt: string | null;
           lqip: string | null;
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
-        } | null;
-      }>;
-      testimonials: Array<{
-        quote: string;
-        name: string;
-        role: string;
-        company: string;
-        avatar: string | null;
-      }>;
+        };
+        ratio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+      }> | null;
+      skillRows: Array<Array<{
+        label: string;
+        tone: "blue" | "ink" | "lime" | "paper" | "pink" | null;
+      }> | null> | null;
+      labHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
       lab: Array<{
         title: string;
         kind: string | null;
@@ -1278,59 +2905,226 @@ export type HomeQueryResult =
           } | null;
         };
       }>;
-      faq: Array<{
+      labNotes: Array<{
+        eyebrow: string | null;
         title: string;
-        content: Array<{
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?: "blockquote" | "h3" | "normal";
-          listItem?: "bullet" | "number";
-          markDefs?: Array<{
-            href?: string;
-            _type: "link";
-            _key: string;
-          }>;
-          level?: number;
-          _type: "block";
-          _key: string;
-        }>;
-        topic: "assistant" | "collaboration" | "pricing" | "process" | null;
+        description: string | null;
+        tone: "blue" | "ink" | "lime" | "paper" | "pink" | null;
+        illustration:
+          | "assistant"
+          | "components"
+          | "inbox"
+          | "insights"
+          | "review"
+          | "tokens"
+          | null;
+        href: string | null;
+      }> | null;
+      convictionsHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      manifesto: Array<{
+        title: string;
+        description: string | null;
+      }> | null;
+      about: {
+        label: string | null;
+        statement: string | null;
+        bio: string | null;
+        tagline: string | null;
+        portrait: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        } | null;
+        figures: Array<{
+          value: string;
+          label: string;
+          description: string | null;
+          media: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+        }> | null;
+        clients: {
+          label: string | null;
+          title: string | null;
+          description: string | null;
+        } | null;
+        skillsHeader: {
+          label: string | null;
+          title: string | null;
+          description: string | null;
+        } | null;
+        skills: Array<string> | null;
+        toolsHeader: {
+          label: string | null;
+          title: string | null;
+          description: string | null;
+        } | null;
+        tools: Array<{
+          tool:
+            | "adobe"
+            | "anthropic"
+            | "canva"
+            | "chromatic"
+            | "claude"
+            | "codex"
+            | "cursor"
+            | "figma"
+            | "framer"
+            | "github"
+            | "gsap"
+            | "hubspot"
+            | "illustrator"
+            | "indesign"
+            | "intercom"
+            | "jira"
+            | "linear"
+            | "lottiefiles"
+            | "lovable"
+            | "maze"
+            | "midjourney"
+            | "miro"
+            | "notion"
+            | "nuxt"
+            | "openai"
+            | "photoshop"
+            | "posthog"
+            | "react"
+            | "rive"
+            | "runway"
+            | "sanity"
+            | "shopify"
+            | "slack"
+            | "storybook"
+            | "supabase"
+            | "tailwind"
+            | "vercel"
+            | "vue"
+            | "warp"
+            | "webflow"
+            | "wix"
+            | "xcode";
+          description: string | null;
+          primary: boolean | null;
+        }> | null;
+      };
+      testimonialsHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      testimonials: Array<{
+        quote: string;
+        name: string;
+        role: string;
+        company: string;
+        avatar: string | null;
       }>;
+      assistantHeader: {
+        label: string | null;
+        title: string | null;
+        description: string | null;
+      } | null;
+      contact: {
+        label: string | null;
+        title: string | null;
+        note: string | null;
+        action: {
+          label: string;
+          href: string;
+        } | null;
+      } | null;
+      stickers: Array<{
+        _key: string;
+        label: string | null;
+        caption: string | null;
+        image: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        } | null;
+        shape: "burst" | "circle" | "pill" | "rect" | null;
+        tone: "accent" | "ink" | "paper" | "secondary" | "tertiary" | null;
+        icon:
+          | "chalkboard-teacher"
+          | "coffee"
+          | "compass"
+          | "cube"
+          | "cursor-click"
+          | "flask"
+          | "globe"
+          | "heart"
+          | "lightbulb"
+          | "lightning"
+          | "magnifying-glass"
+          | "map-pin"
+          | "paint-brush"
+          | "palette"
+          | "pen-nib"
+          | "rocket"
+          | "sparkle"
+          | "stack"
+          | "star"
+          | "target"
+          | null;
+        rotate: number | null;
+        x: number;
+        y: number;
+      }> | null;
     }
   | null;
 
 // Source: src/sanity/queries.ts
 // Variable: projectsQuery
-// Query: *[_type == "project" && defined(slug.current)] | order(order asc, year desc) {  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }}
-export type ProjectsQueryResult = Array<{
-  title: string;
-  slug: string;
-  href: string;
-  client: string | null;
-  clientLogo: string | null;
-  year: string | null;
-  featured: boolean | null;
-  intro: string | null;
-  skills: Array<string> | null;
-  cover: {
-    src: string | null;
-    alt: string | null;
-    lqip: string | null;
-    hotspot: SanityImageHotspot | null;
-    crop: SanityImageCrop | null;
-  };
-  coverRatio:
-    "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+// Query: {  "projects": *[_type == "project" && defined(slug.current)] | order(order asc, year desc) {  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }},  "categories": *[_type == "category"] | order(order asc) { "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }}
+export type ProjectsQueryResult = {
+  projects: Array<{
+    title: string;
+    summary: string | null;
+    slug: string;
+    href: string;
+    client: string | null;
+    clientLogo: string | null;
+    year: string | null;
+    featured: boolean | null;
+    intro: string | null;
+    skills: Array<string> | null;
+    cover: {
+      src: string | null;
+      alt: string | null;
+      lqip: string | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+    };
+    coverRatio:
+      "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+    categories: Array<{
+      label: string;
+      swatch: "accent" | "secondary" | "tertiary" | null;
+      slug: string;
+      family: "discipline" | "sector" | "type" | null;
+      order: number | null;
+    }> | null;
+  }>;
   categories: Array<{
     label: string;
     swatch: "accent" | "secondary" | "tertiary" | null;
     slug: string;
-  }> | null;
-}>;
+    family: "discipline" | "sector" | "type" | null;
+    order: number | null;
+  }>;
+};
 
 // Source: src/sanity/queries.ts
 // Variable: projectSlugsQuery
@@ -1339,9 +3133,10 @@ export type ProjectSlugsQueryResult = Array<string>;
 
 // Source: src/sanity/queries.ts
 // Variable: projectQuery
-// Query: *[_type == "project" && slug.current == $slug][0]{  ...{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }},  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  tools,  "meta": meta[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "value": select($locale == "en" => coalesce(value.en, value.fr), value.fr) },  "heroCover": coalesce(heroCover.asset->url, cover.asset->url),  "thumbnail": thumbnail{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  "liveLink": liveLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },  "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "media": media{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },  "chapters": chapters[]{    "id": _key,    "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr),    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),    "body": select($locale == "en" => coalesce(body.en, body.fr), body.fr),    "media": media[]{ kind, ratio, framed, scrollZoom, "caption": select($locale == "en" => coalesce(caption.en, caption.fr), caption.fr), "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } },    "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) }  },  "testimonial": testimonial->{ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex },  "pagination": {    "previous": *[_type == "project" && defined(slug.current) && ((^.order != null && order < ^.order) || (^.order == null && year > ^.year))] | order(order desc, year asc)[0]{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }},    "next": *[_type == "project" && defined(slug.current) && ((^.order != null && order > ^.order) || (^.order == null && year < ^.year))] | order(order asc, year desc)[0]{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }}  }}
+// Query: *[_type == "project" && slug.current == $slug][0]{  ...{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }},  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  tools,  "meta": meta[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "value": select($locale == "en" => coalesce(value.en, value.fr), value.fr) },  "heroCover": coalesce(heroCover.asset->url, cover.asset->url),  "thumbnail": thumbnail{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  "liveLink": liveLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },  "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "media": media{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },  "chapters": chapters[]{    "id": _key,    "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr),    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),    "body": select($locale == "en" => coalesce(body.en, body.fr), body.fr),    "media": media[]{ kind, ratio, framed, scrollZoom, "caption": select($locale == "en" => coalesce(caption.en, caption.fr), caption.fr), "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } },    "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },    "chart": chart{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), unit, "points": points[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), value } }  },  "testimonial": testimonial->{ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex },  "pagination": {    "previous": *[_type == "project" && defined(slug.current) && ((^.order != null && order < ^.order) || (^.order == null && year > ^.year))] | order(order desc, year asc)[0]{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }},    "next": *[_type == "project" && defined(slug.current) && ((^.order != null && order > ^.order) || (^.order == null && year < ^.year))] | order(order asc, year desc)[0]{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),  "slug": slug.current,  "href": "/projets/" + slug.current,  client,  "clientLogo": clientLogo.asset->url,  year,  featured,  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  coverRatio,  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }}  }}
 export type ProjectQueryResult = {
   title: string;
+  summary: string | null;
   slug: string;
   href: string;
   client: string | null;
@@ -1363,6 +3158,8 @@ export type ProjectQueryResult = {
     label: string;
     swatch: "accent" | "secondary" | "tertiary" | null;
     slug: string;
+    family: "discipline" | "sector" | "type" | null;
+    order: number | null;
   }> | null;
   role: string | null;
   tools: Array<string> | null;
@@ -1441,6 +3238,14 @@ export type ProjectQueryResult = {
       label: string;
       description: string | null;
     }> | null;
+    chart: {
+      title: string;
+      unit: string | null;
+      points: Array<{
+        label: string;
+        value: number;
+      }>;
+    } | null;
   }> | null;
   testimonial: {
     quote: string;
@@ -1458,6 +3263,7 @@ export type ProjectQueryResult = {
   pagination: {
     previous: {
       title: string;
+      summary: string | null;
       slug: string;
       href: string;
       client: string | null;
@@ -1479,10 +3285,13 @@ export type ProjectQueryResult = {
         label: string;
         swatch: "accent" | "secondary" | "tertiary" | null;
         slug: string;
+        family: "discipline" | "sector" | "type" | null;
+        order: number | null;
       }> | null;
     } | null;
     next: {
       title: string;
+      summary: string | null;
       slug: string;
       href: string;
       client: string | null;
@@ -1504,6 +3313,8 @@ export type ProjectQueryResult = {
         label: string;
         swatch: "accent" | "secondary" | "tertiary" | null;
         slug: string;
+        family: "discipline" | "sector" | "type" | null;
+        order: number | null;
       }> | null;
     } | null;
   };
@@ -1512,11 +3323,11 @@ export type ProjectQueryResult = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_id == "settings"][0]{\n  name,\n  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),\n  "avatar": avatar{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  "disciplines": disciplines[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  city,\n  timeZone,\n  email,\n  socials[]{ network, "href": url },\n  "cta": cta{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },\n  "availability": { "status": availabilityStatus, "label": select($locale == "en" => coalesce(availabilityLabel.en, availabilityLabel.fr), availabilityLabel.fr), "detail": select($locale == "en" => coalesce(availabilityDetail.en, availabilityDetail.fr), availabilityDetail.fr) },\n  "footer": { "description": select($locale == "en" => coalesce(footerDescription.en, footerDescription.fr), footerDescription.fr), "columns": footerColumns[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "links": links[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href } } },\n  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex }\n}': SettingsQueryResult;
-    '*[_id == "settings"][0]{\n  "title": select($locale == "en" => coalesce(heroTitle.en, heroTitle.fr), heroTitle.fr),\n  "words": heroWords[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "intro": select($locale == "en" => coalesce(heroIntro.en, heroIntro.fr), heroIntro.fr),\n  "projects": coalesce(featuredProjects[]->{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }\n}, *[_type == "project" && featured == true] | order(order asc, year desc) {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }\n}),\n  "latest": *[_type == "project" && defined(slug.current)] | order(order asc, year desc)[0...3] {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }\n},\n  "skillRows": skillRows[]{ "items": items[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), tone } }.items,\n  "manifesto": manifesto[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "clients": clients[]{ name, "logo": logo.asset->url },\n  "services": *[_type == "service"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "details": details[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, icon, "preview": preview{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },\n  "testimonials": *[_type == "testimonial"] | order(order asc){ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },\n  "lab": *[_type == "lab"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "kind": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr), year, tone, url, "media": media{ kind, ratio, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } } },\n  "faq": *[_type == "faq"] | order(order asc){ "title": select($locale == "en" => coalesce(question.en, question.fr), question.fr), "content": select($locale == "en" => coalesce(answer.en, answer.fr), answer.fr), topic }\n}': HomeQueryResult;
-    '*[_type == "project" && defined(slug.current)] | order(order asc, year desc) {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }\n}': ProjectsQueryResult;
+    '*[_id == "settings"][0]{\n  name,\n  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),\n  "avatar": avatar{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  "disciplines": disciplines[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  city,\n  timeZone,\n  email,\n  socials[]{ network, "href": url },\n  "cta": cta{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },\n  bookingUrl,\n  "projectsHeader": projectsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "projectsContact": projectsContact{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "note": select($locale == "en" => coalesce(note.en, note.fr), note.fr) },\n  "clients": clients[]{ name, "logo": logo.asset->url },\n  "menus": {\n    "services": *[_type == "service"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr), menuIcon },\n    "offers": *[_id == "home"][0].offers[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n    "projects": coalesce(*[_id == "home"][0].featuredProjects[]->{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n}, *[_type == "project" && featured == true] | order(order asc, year desc) {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n})[0...3],\n    "projectCount": count(*[_type == "project" && defined(slug.current)]),\n    "firstYear": *[_type == "project" && defined(year)] | order(year asc)[0].year,\n    "lab": *[_type == "lab"] | order(order asc)[0...3]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "kind": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr), year, url, "cover": media.image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } }\n  },\n  "availability": { "status": availabilityStatus, "label": select($locale == "en" => coalesce(availabilityLabel.en, availabilityLabel.fr), availabilityLabel.fr), "detail": select($locale == "en" => coalesce(availabilityDetail.en, availabilityDetail.fr), availabilityDetail.fr) },\n  "footer": { "description": select($locale == "en" => coalesce(footerDescription.en, footerDescription.fr), footerDescription.fr), "columns": footerColumns[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "links": links[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href } } },\n  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex }\n}': SettingsQueryResult;
+    '*[_id == "home"][0]{\n  "eyebrow": select($locale == "en" => coalesce(heroEyebrow.en, heroEyebrow.fr), heroEyebrow.fr),\n  "title": select($locale == "en" => coalesce(heroTitle.en, heroTitle.fr), heroTitle.fr),\n  "words": heroWords[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "intro": select($locale == "en" => coalesce(heroIntro.en, heroIntro.fr), heroIntro.fr),\n  "heroMedia": heroMedia{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  "heroCaption": select($locale == "en" => coalesce(heroCaption.en, heroCaption.fr), heroCaption.fr),\n  "statement": statement[]{ _type, _key, "text": select($locale == "en" => coalesce(text.en, text.fr), text.fr), tone, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, shape, rotate },\n  "servicesHeader": servicesHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "services": *[_type == "service"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "details": details[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, icon, "preview": preview{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },\n  "features": features[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), illustration },\n  "steps": steps[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "text": select($locale == "en" => coalesce(text.en, text.fr), text.fr), "tags": tags[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, scene },\n  "offersHeader": offersHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "offers": offers[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "deliverables": deliverables[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v, tone },\n  "projectsHeader": projectsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "projects": coalesce(featuredProjects[]->{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n}, *[_type == "project" && featured == true] | order(order asc, year desc) {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n}),\n  "latest": *[_type == "project" && defined(slug.current)] | order(order asc, year desc)[0...3] {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n},\n  "portfolio": portfolio[]{ "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, ratio },\n  "skillRows": skillRows[]{ "items": items[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), tone } }.items,\n  "labHeader": labHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "lab": *[_type == "lab"] | order(order asc){ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "kind": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr), year, tone, url, "media": media{ kind, ratio, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } } },\n  "labNotes": labNotes[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), tone, illustration, href },\n  "convictionsHeader": convictionsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "manifesto": manifesto[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "about": {\n    "label": select($locale == "en" => coalesce(aboutLabel.en, aboutLabel.fr), aboutLabel.fr),\n    "statement": select($locale == "en" => coalesce(aboutStatement.en, aboutStatement.fr), aboutStatement.fr),\n    "bio": select($locale == "en" => coalesce(aboutBio.en, aboutBio.fr), aboutBio.fr),\n    "tagline": select($locale == "en" => coalesce(aboutTagline.en, aboutTagline.fr), aboutTagline.fr),\n    "portrait": aboutPortrait{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n    "figures": aboutFigures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "media": media{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },\n    "clients": aboutClients{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n    "skillsHeader": skillsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n    "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n    "toolsHeader": toolsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n    "tools": tools[]{ tool, "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), primary }\n  },\n  "testimonialsHeader": testimonialsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "testimonials": *[_type == "testimonial"] | order(order asc){ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },\n  "assistantHeader": assistantHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "contact": contact{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "note": select($locale == "en" => coalesce(note.en, note.fr), note.fr), "action": action{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href } },\n  "stickers": stickers[]{ _key, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "caption": select($locale == "en" => coalesce(caption.en, caption.fr), caption.fr), "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, shape, tone, icon, rotate, x, y }\n}': HomeQueryResult;
+    '{\n  "projects": *[_type == "project" && defined(slug.current)] | order(order asc, year desc) {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n},\n  "categories": *[_type == "category"] | order(order asc) { "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n}': ProjectsQueryResult;
     '*[_type == "project" && defined(slug.current)].slug.current': ProjectSlugsQueryResult;
-    '*[_type == "project" && slug.current == $slug][0]{\n  ...{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }\n},\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  tools,\n  "meta": meta[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "value": select($locale == "en" => coalesce(value.en, value.fr), value.fr) },\n  "heroCover": coalesce(heroCover.asset->url, cover.asset->url),\n  "thumbnail": thumbnail{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  "liveLink": liveLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },\n  "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "media": media{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },\n  "chapters": chapters[]{\n    "id": _key,\n    "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr),\n    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n    "body": select($locale == "en" => coalesce(body.en, body.fr), body.fr),\n    "media": media[]{ kind, ratio, framed, scrollZoom, "caption": select($locale == "en" => coalesce(caption.en, caption.fr), caption.fr), "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } },\n    "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) }\n  },\n  "testimonial": testimonial->{ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },\n  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex },\n  "pagination": {\n    "previous": *[_type == "project" && defined(slug.current) && ((^.order != null && order < ^.order) || (^.order == null && year > ^.year))] | order(order desc, year asc)[0]{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }\n},\n    "next": *[_type == "project" && defined(slug.current) && ((^.order != null && order > ^.order) || (^.order == null && year < ^.year))] | order(order asc, year desc)[0]{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current }\n}\n  }\n}': ProjectQueryResult;
+    '*[_type == "project" && slug.current == $slug][0]{\n  ...{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n},\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  tools,\n  "meta": meta[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "value": select($locale == "en" => coalesce(value.en, value.fr), value.fr) },\n  "heroCover": coalesce(heroCover.asset->url, cover.asset->url),\n  "thumbnail": thumbnail{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  "liveLink": liveLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },\n  "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "media": media{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },\n  "chapters": chapters[]{\n    "id": _key,\n    "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr),\n    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n    "body": select($locale == "en" => coalesce(body.en, body.fr), body.fr),\n    "media": media[]{ kind, ratio, framed, scrollZoom, "caption": select($locale == "en" => coalesce(caption.en, caption.fr), caption.fr), "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } },\n    "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n    "chart": chart{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), unit, "points": points[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), value } }\n  },\n  "testimonial": testimonial->{ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },\n  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex },\n  "pagination": {\n    "previous": *[_type == "project" && defined(slug.current) && ((^.order != null && order < ^.order) || (^.order == null && year > ^.year))] | order(order desc, year asc)[0]{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n},\n    "next": *[_type == "project" && defined(slug.current) && ((^.order != null && order > ^.order) || (^.order == null && year < ^.year))] | order(order asc, year desc)[0]{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n}\n  }\n}': ProjectQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -22,15 +22,16 @@ export function img(image: { src: string | null; alt?: string | null } | null | 
 }
 
 /** Réglages du site, une fois le document `settings` trouvé. */
-export type Settings = Extract<NonNullable<SettingsQueryResult>, { email: unknown }>;
+export type Settings = Exclude<NonNullable<SettingsQueryResult>, { email: null; name: null; role: null }>;
 
 export function isSettings(value: SettingsQueryResult): value is Settings {
   return value != null && 'email' in value;
 }
 
-/** Contenu de l'accueil, une fois le document `settings` trouvé. */
-export type Home = Extract<NonNullable<HomeQueryResult>, { services: unknown }>;
+/** Contenu de l'accueil (document unique « home »). La première branche du type généré couvre un autre document qui
+ * aurait cet identifiant : on l'écarte. */
+export type Home = Exclude<NonNullable<HomeQueryResult>, { statement: null; heroMedia: null; contact: null }>;
 
 export function isHome(value: HomeQueryResult): value is Home {
-  return value != null && 'services' in value;
+  return value != null;
 }

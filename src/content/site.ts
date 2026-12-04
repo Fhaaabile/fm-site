@@ -13,11 +13,12 @@ export const NAV = [
   { label: 'Projets', href: '/projets' },
   { label: 'Lab', href: '/lab' },
   { label: 'À propos', href: '/a-propos' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const CTA = { label: 'Parlons-en', href: '/contact' };
 
 export const FOOTER_COLUMNS = [
-  { title: 'Explorer', links: [...NAV, { label: 'Contact', href: '/contact' }] },
+  { title: 'Explorer', links: NAV },
   { title: 'Contact', links: [{ label: SITE.email, href: `mailto:${SITE.email}` }] },
 ];

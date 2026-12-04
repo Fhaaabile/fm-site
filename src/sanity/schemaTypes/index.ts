@@ -1,8 +1,9 @@
-import { chapter, keyFigure, link, seo, socialLink } from './objects/blocks';
+import { barChart, chapter, keyFigure, link, seo, socialLink } from './objects/blocks';
 import { localeBlocks, localeString, localeText } from './objects/locale';
 import { figure, projectMedia, video } from './objects/media';
 import { category, faq, lab, service, testimonial } from './documents/collections';
 import { project } from './documents/project';
+import { home } from './documents/home';
 import { settings } from './documents/settings';
 
 export const schemaTypes = [
@@ -16,10 +17,12 @@ export const schemaTypes = [
   link,
   socialLink,
   keyFigure,
+  barChart,
   chapter,
   seo,
   // Documents
   settings,
+  home,
   project,
   category,
   lab,
@@ -29,4 +32,4 @@ export const schemaTypes = [
 ];
 
 /** Documents uniques : pas de création ni de duplication depuis le studio. */
-export const SINGLETONS = new Set(['settings']);
+export const SINGLETONS = new Set(['settings', 'home']);

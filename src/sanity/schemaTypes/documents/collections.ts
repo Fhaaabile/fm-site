@@ -5,7 +5,7 @@ import { HelpCircleIcon } from '@sanity/icons/HelpCircle';
 import { TagIcon } from '@sanity/icons/Tag';
 import { WrenchIcon } from '@sanity/icons/Wrench';
 import { defineArrayMember, defineField, defineType } from 'sanity';
-import { ICONS, SWATCHES, TONES } from '../../lib/options';
+import { CATEGORY_FAMILIES, ICONS, PICTOS, SWATCHES, TONES } from '../../lib/options';
 
 const order = defineField({ name: 'order', title: 'Ordre', description: 'Du plus petit au plus grand.', type: 'number' });
 const byOrder = [{ title: 'Ordre', name: 'order', by: [{ field: 'order', direction: 'asc' as const }] }];
@@ -20,10 +20,11 @@ export const category = defineType({
     defineField({ name: 'title', title: 'Libellé', description: 'Secteur · support : « Fintech · Application mobile ».', type: 'localeString', validation: (r) => r.required() }),
     defineField({ name: 'slug', title: 'Identifiant', type: 'slug', options: { source: 'title.fr' }, validation: (r) => r.required() }),
     defineField({ name: 'swatch', title: 'Pastille', type: 'string', options: { list: SWATCHES, layout: 'radio', direction: 'horizontal' } }),
+    defineField({ name: 'family', title: 'Famille', description: 'Regroupe les filtres de la page Projets.', type: 'string', options: { list: CATEGORY_FAMILIES, layout: 'radio', direction: 'horizontal' } }),
     order,
   ],
   orderings: byOrder,
-  preview: { select: { title: 'title.fr', subtitle: 'swatch' } },
+  preview: { select: { title: 'title.fr', subtitle: 'family' } },
 });
 
 /** Pièce du Lab (Masonry de cartes) : exploration, illustration, animation. */
@@ -57,6 +58,8 @@ export const service = defineType({
   fields: [
     defineField({ name: 'title', title: 'Titre', type: 'localeString', validation: (r) => r.required() }),
     defineField({ name: 'description', title: 'Description', type: 'localeText', validation: (r) => r.required() }),
+    defineField({ name: 'summary', title: 'En une ligne', description: 'Pour le menu de l’en-tête : « Des produits complexes, simples à utiliser. »', type: 'localeString' }),
+    defineField({ name: 'menuIcon', title: 'Picto du menu', type: 'string', options: { list: PICTOS } }),
     defineField({ name: 'details', title: 'Livrables', type: 'array', of: [defineArrayMember({ type: 'localeString' })], validation: (r) => r.max(6) }),
     defineField({ name: 'icon', title: 'Icône', description: 'Icône animée au survol de la ligne.', type: 'string', options: { list: ICONS } }),
     defineField({ name: 'preview', title: 'Aperçu', description: 'Image qui suit le pointeur au survol.', type: 'figure' }),
