@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
-import { BasicPage } from '@/views/BasicPage';
+import { load } from '@/sanity/live';
+import { aboutPageQuery } from '@/sanity/queries';
+import type { AboutPageQueryResult } from '@/sanity/sanity.types';
+import { AboutView } from '@/views/AboutView';
 
 export const metadata: Metadata = { title: 'À propos' };
 
-export default function Page() {
-  return <BasicPage label="À propos" title="Designer produit. Et la marque qui va avec." description="Depuis plus de dix ans, je conçois des produits numériques et les identités qui les portent." />;
+export default async function Page() {
+  const page = await load<AboutPageQueryResult>(aboutPageQuery, { locale: 'fr' });
+  return <AboutView page={page} />;
 }

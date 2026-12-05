@@ -53,7 +53,7 @@ Le contenu du site s'édite dans le studio Sanity, servi par le site lui-même �
 
 ### Pages lues dans Sanity
 
-Chaque page est un gabarit du design system rempli par Sanity (D-127) : le site affiche exactement les pages du Storybook, avec son propre contenu. L'accueil (`HomeTemplate`), la page Projets (`ProjectsTemplate`) et les études de cas (`ProjectTemplate`) sont branchés ; Services, À propos, Lab et Contact suivront (lot 2). Une section laissée vide dans le studio ne s'affiche pas.
+Chaque page est un gabarit du design system rempli par Sanity (D-127) : le site affiche exactement les pages du Storybook, avec son propre contenu. Toutes les pages sont branchées : accueil (`HomeTemplate`), Projets (`ProjectsTemplate`), études de cas (`ProjectTemplate`), Services (`ServicesTemplate`), À propos (`AboutTemplate`), Lab (`LabTemplate`) et Contact (`ContactTemplate`). Les quatre dernières ont chacune un document unique dans le studio (« Page Services », « Page À propos », « Page Lab », « Page Contact ») ; le Lab liste aussi les expériences, et Contact les questions fréquentes. Dans les titres, un mot entre astérisques (`*clairs.*`) passe en italique d'accent. En attendant un vrai envoi, le formulaire de contact ouvre un e-mail prérempli. Une section laissée vide dans le studio ne s'affiche pas.
 
 - **Où se remplit quoi** :
   - **Réglages du site** : nom, disponibilité, contact, réseaux, rendez-vous, logos clients, en-tête et appel de la page Projets, pied de page.

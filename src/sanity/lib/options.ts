@@ -1,6 +1,6 @@
 // Listes fermées reprises des composants du design system : un choix fait dans le studio est toujours une
 // valeur que le composant sait afficher. À tenir à jour avec les types cités en commentaire.
-import { ANIMATED_ICON_NAMES, FEATURE_ILLUSTRATION_NAMES, TEXTURED_SCENE_NAMES, TOOL_NAMES } from '@fhaaabile/fm-design-system/data';
+import { ANIMATED_ICON_NAMES, FEATURE_ILLUSTRATION_NAMES, TEXTURED_SCENE_NAMES, TOOL_NAMES, VANITY_ICON_NAMES } from '@fhaaabile/fm-design-system/data';
 
 /** Langues du site. Le français est la langue de référence : il est obligatoire, l'anglais est conseillé. */
 export const LANGUAGES = [
@@ -95,4 +95,28 @@ export const CATEGORY_FAMILIES = [
   { title: 'Discipline', value: 'discipline' },
   { title: 'Type', value: 'type' },
   { title: 'Secteur', value: 'sector' },
+];
+
+/** Types d'expérience du Lab (filtres de la page Lab, LabTemplate). */
+export const LAB_CATEGORIES = [
+  { title: 'Produit', value: 'product' },
+  { title: 'Visuel', value: 'visual' },
+  { title: 'Outils', value: 'tool' },
+];
+
+/** `VanityIcon` (AboutTemplate) : pictogramme d'attente d'une vanité, tant que son illustration n'est pas posée. */
+const VANITY_TITLES: Record<(typeof VANITY_ICON_NAMES)[number], string> = { hourglass: 'Sablier', rose: 'Rose', candle: 'Bougie', skull: 'Crâne', watch: 'Montre', moth: 'Phalène' };
+export const VANITIES = VANITY_ICON_NAMES.map((value) => ({ title: VANITY_TITLES[value], value }));
+
+/** Héros de la page À propos (D-106) : deux directions. */
+export const ABOUT_HEROES = [
+  { title: 'Illustré : le nom qui défile derrière le personnage', value: 'stage' },
+  { title: 'Typographique : une grande phrase qui s’allume', value: 'type' },
+];
+
+/** Thèmes des questions fréquentes (filtres de la page Contact, ContactTemplate), dans l'ordre d'affichage. */
+export const FAQ_TOPICS = [
+  { title: 'Démarrer', value: 'start' },
+  { title: 'Travailler ensemble', value: 'work' },
+  { title: 'Après', value: 'after' },
 ];
