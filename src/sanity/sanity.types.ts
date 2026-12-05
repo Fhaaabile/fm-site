@@ -23,7 +23,7 @@ export type Faq = {
   _rev: string;
   question: LocaleString;
   answer: LocaleBlocks;
-  topic?: "collaboration" | "process" | "pricing" | "assistant";
+  topic?: "start" | "work" | "after";
   order?: number;
 };
 
@@ -236,6 +236,8 @@ export type Lab = {
   title: LocaleString;
   media: ProjectMedia;
   kind?: LocaleString;
+  category?: "product" | "visual" | "tool";
+  note?: LocaleText;
   year?: string;
   tone?: "lime" | "pink" | "blue" | "paper" | "ink";
   url?: string;
@@ -386,6 +388,232 @@ export type SanityImageHotspot = {
   y: number;
   height: number;
   width: number;
+};
+
+export type ContactPage = {
+  _id: string;
+  _type: "contactPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  askNeed?: LocaleString;
+  needs?: Array<
+    {
+      _key: string;
+    } & LocaleString
+  >;
+  askBudget?: LocaleString;
+  budget?: {
+    min?: number;
+    max?: number;
+    step?: number;
+    from?: number;
+    to?: number;
+  };
+  when?: Array<
+    {
+      _key: string;
+    } & LocaleString
+  >;
+  askProject?: LocaleString;
+  askYou?: LocaleString;
+  bookingLabel?: LocaleString;
+  faqHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+};
+
+export type LabPage = {
+  _id: string;
+  _type: "labPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: LocaleString;
+  intro?: LocaleText;
+};
+
+export type AboutPage = {
+  _id: string;
+  _type: "aboutPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heroVariant?: "stage" | "type";
+  firstName?: string;
+  lastName?: string;
+  claim?: LocaleString;
+  bio?: LocaleText;
+  statement?: LocaleText;
+  portrait?: Figure;
+  statementFoot?: LocaleString;
+  heroLink?: Link;
+  pathHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  pathSteps?: Array<{
+    years: LocaleString;
+    title: LocaleString;
+    place?: LocaleString;
+    text?: LocaleText;
+    _type: "pathStep";
+    _key: string;
+  }>;
+  pathLink?: Link;
+  principlesHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  principles?: Array<{
+    title: LocaleString;
+    description?: LocaleText;
+    _type: "principle";
+    _key: string;
+  }>;
+  toolkitHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  skills?: Array<
+    {
+      _key: string;
+    } & LocaleString
+  >;
+  tools?: Array<{
+    tool:
+      | "claude"
+      | "anthropic"
+      | "figma"
+      | "framer"
+      | "posthog"
+      | "notion"
+      | "miro"
+      | "webflow"
+      | "wix"
+      | "shopify"
+      | "linear"
+      | "sanity"
+      | "storybook"
+      | "chromatic"
+      | "github"
+      | "jira"
+      | "maze"
+      | "lottiefiles"
+      | "rive"
+      | "cursor"
+      | "warp"
+      | "gsap"
+      | "supabase"
+      | "vercel"
+      | "intercom"
+      | "hubspot"
+      | "xcode"
+      | "tailwind"
+      | "react"
+      | "vue"
+      | "nuxt"
+      | "codex"
+      | "openai"
+      | "adobe"
+      | "photoshop"
+      | "illustrator"
+      | "indesign"
+      | "midjourney"
+      | "slack"
+      | "lovable"
+      | "runway"
+      | "canva";
+    description?: LocaleString;
+    _type: "aboutPageTool";
+    _key: string;
+  }>;
+  sideHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  vanities?: Array<{
+    name: LocaleString;
+    icon?: "hourglass" | "rose" | "candle" | "skull" | "watch" | "moth";
+    image?: Figure;
+    _type: "vanity";
+    _key: string;
+  }>;
+  sideLinks?: Array<{
+    title: LocaleString;
+    description?: LocaleString;
+    href: string;
+    _type: "sideLink";
+    _key: string;
+  }>;
+};
+
+export type ServicesPage = {
+  _id: string;
+  _type: "servicesPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: LocaleString;
+  families?: Array<{
+    anchor: string;
+    label: LocaleString;
+    title: LocaleString;
+    description?: LocaleText;
+    offers?: Array<{
+      title: LocaleString;
+      description?: LocaleText;
+      details?: Array<
+        {
+          _key: string;
+        } & LocaleString
+      >;
+      _type: "serviceOffer";
+      _key: string;
+    }>;
+    _type: "serviceFamily";
+    _key: string;
+  }>;
+  methodHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  methodSteps?: Array<{
+    label: LocaleString;
+    description?: LocaleText;
+    _type: "methodStep";
+    _key: string;
+  }>;
+  formatsHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  formats?: Array<{
+    eyebrow?: LocaleString;
+    title: LocaleString;
+    description?: LocaleText;
+    _type: "format";
+    _key: string;
+  }>;
+  faqHeader?: {
+    label?: LocaleString;
+    title?: LocaleString;
+    description?: LocaleText;
+  };
+  faq?: Array<{
+    question: LocaleString;
+    answer: LocaleText;
+    _type: "faqItem";
+    _key: string;
+  }>;
 };
 
 export type ProjectReference = {
@@ -945,6 +1173,10 @@ export type AllSanitySchemaTypes =
   | Testimonial
   | SanityImageCrop
   | SanityImageHotspot
+  | ContactPage
+  | LabPage
+  | AboutPage
+  | ServicesPage
   | ProjectReference
   | Home
   | Settings
@@ -2565,6 +2797,282 @@ export type HomeQueryResult =
       stickers: null;
     }
   | {
+      eyebrow: null;
+      title: null;
+      words: null;
+      intro: null;
+      heroMedia: null;
+      heroCaption: null;
+      statement: null;
+      servicesHeader: null;
+      services: Array<{
+        title: string;
+        description: string;
+        details: Array<string> | null;
+        icon:
+          | "arrow-counter-clockwise"
+          | "arrow-down"
+          | "arrow-elbow-down-left"
+          | "arrow-left"
+          | "arrow-right"
+          | "arrow-square-out"
+          | "arrow-up-right"
+          | "arrow-up"
+          | "arrows-in-line-horizontal"
+          | "arrows-out-line-horizontal"
+          | "assistant-bread"
+          | "assistant-chat"
+          | "assistant-flame"
+          | "asterisk"
+          | "behance-logo"
+          | "briefcase"
+          | "calendar-blank"
+          | "caret-down"
+          | "caret-left"
+          | "caret-right"
+          | "caret-up"
+          | "chalkboard-teacher"
+          | "chat-circle-dots"
+          | "chat-circle"
+          | "check-circle"
+          | "check"
+          | "code"
+          | "compass"
+          | "copy"
+          | "corners-in"
+          | "cube"
+          | "cursor-click"
+          | "desktop"
+          | "dribbble-logo"
+          | "envelope-simple"
+          | "export"
+          | "eye-closed"
+          | "eye-slash"
+          | "eye"
+          | "eyes"
+          | "figma-logo"
+          | "flag-banner-fold"
+          | "flask"
+          | "framer-logo"
+          | "github-logo"
+          | "globe"
+          | "heart"
+          | "house-chimney"
+          | "house"
+          | "info"
+          | "instagram-logo"
+          | "kanban"
+          | "link"
+          | "linkedin-logo"
+          | "list"
+          | "magnifying-glass"
+          | "map-pin"
+          | "megaphone"
+          | "minus"
+          | "moon"
+          | "notion-logo"
+          | "palette"
+          | "paper-plane-tilt"
+          | "pen-nib"
+          | "pen"
+          | "pencil-simple"
+          | "pencil"
+          | "plus"
+          | "push-pin"
+          | "rows"
+          | "share-network"
+          | "sliders-horizontal"
+          | "snail"
+          | "sparkle"
+          | "squares-four"
+          | "stack"
+          | "sun"
+          | "translate"
+          | "trash"
+          | "trend-up"
+          | "user-circle"
+          | "user"
+          | "users-three"
+          | "warning-circle"
+          | "x"
+          | null;
+        preview: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        } | null;
+      }>;
+      features: null;
+      steps: null;
+      offersHeader: null;
+      offers: null;
+      projectsHeader: null;
+      projects: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: true;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
+      }>;
+      latest: Array<{
+        title: string;
+        summary: string | null;
+        slug: string;
+        href: string;
+        client: string | null;
+        clientLogo: string | null;
+        year: string | null;
+        featured: boolean | null;
+        intro: string | null;
+        skills: Array<string> | null;
+        cover: {
+          src: string | null;
+          alt: string | null;
+          lqip: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        };
+        coverRatio:
+          "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+        categories: Array<{
+          label: string;
+          swatch: "accent" | "secondary" | "tertiary" | null;
+          slug: string;
+          family: "discipline" | "sector" | "type" | null;
+          order: number | null;
+        }> | null;
+      }>;
+      portfolio: null;
+      skillRows: null;
+      labHeader: null;
+      lab: Array<{
+        title: string;
+        kind: string | null;
+        year: string | null;
+        tone: "blue" | "ink" | "lime" | "paper" | "pink" | null;
+        url: string | null;
+        media: {
+          kind: "image" | "video";
+          ratio:
+            | "1 / 1"
+            | "16 / 10"
+            | "16 / 9"
+            | "3 / 4"
+            | "4 / 3"
+            | "9 / 16"
+            | null;
+          image: {
+            src: string | null;
+            alt: string | null;
+            lqip: string | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
+          video: {
+            src: string | null;
+            poster: string | null;
+            label: string;
+          } | null;
+        };
+      }>;
+      labNotes: null;
+      convictionsHeader: null;
+      manifesto: null;
+      about: {
+        label: null;
+        statement: null;
+        bio: null;
+        tagline: null;
+        portrait: null;
+        figures: null;
+        clients: null;
+        skillsHeader: null;
+        skills: Array<string> | null;
+        toolsHeader: null;
+        tools: Array<{
+          tool:
+            | "adobe"
+            | "anthropic"
+            | "canva"
+            | "chromatic"
+            | "claude"
+            | "codex"
+            | "cursor"
+            | "figma"
+            | "framer"
+            | "github"
+            | "gsap"
+            | "hubspot"
+            | "illustrator"
+            | "indesign"
+            | "intercom"
+            | "jira"
+            | "linear"
+            | "lottiefiles"
+            | "lovable"
+            | "maze"
+            | "midjourney"
+            | "miro"
+            | "notion"
+            | "nuxt"
+            | "openai"
+            | "photoshop"
+            | "posthog"
+            | "react"
+            | "rive"
+            | "runway"
+            | "sanity"
+            | "shopify"
+            | "slack"
+            | "storybook"
+            | "supabase"
+            | "tailwind"
+            | "vercel"
+            | "vue"
+            | "warp"
+            | "webflow"
+            | "wix"
+            | "xcode";
+          description: string | null;
+          primary: null;
+        }> | null;
+      };
+      testimonialsHeader: null;
+      testimonials: Array<{
+        quote: string;
+        name: string;
+        role: string;
+        company: string;
+        avatar: string | null;
+      }>;
+      assistantHeader: null;
+      contact: null;
+      stickers: null;
+    }
+  | {
       eyebrow: string | null;
       title: string | null;
       words: Array<string> | null;
@@ -3320,6 +3828,250 @@ export type ProjectQueryResult = {
   };
 } | null;
 
+// Source: src/sanity/queries.ts
+// Variable: servicesPageQuery
+// Query: *[_type == "servicesPage" && _id == "servicesPage"][0]{  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),  "families": families[]{    anchor,    "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr),    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),    "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr),    "offers": offers[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "details": details[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v }  },  "methodHeader": methodHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "methodSteps": methodSteps[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "formatsHeader": formatsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "formats": formats[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "faqHeader": faqHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "faq": faq[]{ "title": select($locale == "en" => coalesce(question.en, question.fr), question.fr), "content": select($locale == "en" => coalesce(answer.en, answer.fr), answer.fr) }}
+export type ServicesPageQueryResult = {
+  title: string | null;
+  families: Array<{
+    anchor: string;
+    label: string;
+    title: string;
+    description: string | null;
+    offers: Array<{
+      title: string;
+      description: string | null;
+      details: Array<string> | null;
+    }> | null;
+  }> | null;
+  methodHeader: {
+    label: string | null;
+    title: string | null;
+    description: string | null;
+  } | null;
+  methodSteps: Array<{
+    label: string;
+    description: string | null;
+  }> | null;
+  formatsHeader: {
+    label: string | null;
+    title: string | null;
+    description: string | null;
+  } | null;
+  formats: Array<{
+    eyebrow: string | null;
+    title: string;
+    description: string | null;
+  }> | null;
+  faqHeader: {
+    label: string | null;
+    title: string | null;
+    description: string | null;
+  } | null;
+  faq: Array<{
+    title: string;
+    content: string;
+  }> | null;
+} | null;
+
+// Source: src/sanity/queries.ts
+// Variable: aboutPageQuery
+// Query: *[_type == "aboutPage" && _id == "aboutPage"][0]{  heroVariant,  firstName,  lastName,  "claim": select($locale == "en" => coalesce(claim.en, claim.fr), claim.fr),  "bio": select($locale == "en" => coalesce(bio.en, bio.fr), bio.fr),  "statement": select($locale == "en" => coalesce(statement.en, statement.fr), statement.fr),  "portrait": portrait{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },  "statementFoot": select($locale == "en" => coalesce(statementFoot.en, statementFoot.fr), statementFoot.fr),  "heroLink": heroLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },  "pathHeader": pathHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "pathSteps": pathSteps[]{ "years": select($locale == "en" => coalesce(years.en, years.fr), years.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "place": select($locale == "en" => coalesce(place.en, place.fr), place.fr), "text": select($locale == "en" => coalesce(text.en, text.fr), text.fr) },  "pathLink": pathLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },  "principlesHeader": principlesHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "principles": principles[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "toolkitHeader": toolkitHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,  "tools": tools[]{ tool, "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "sideHeader": sideHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },  "vanities": vanities[]{ "name": select($locale == "en" => coalesce(name.en, name.fr), name.fr), icon, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },  "sideLinks": sideLinks[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), href }}
+export type AboutPageQueryResult = {
+  heroVariant: "stage" | "type" | null;
+  firstName: string | null;
+  lastName: string | null;
+  claim: string | null;
+  bio: string | null;
+  statement: string | null;
+  portrait: {
+    src: string | null;
+    alt: string | null;
+    lqip: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+  } | null;
+  statementFoot: string | null;
+  heroLink: {
+    label: string;
+    href: string;
+  } | null;
+  pathHeader: {
+    label: string | null;
+    title: string | null;
+    description: string | null;
+  } | null;
+  pathSteps: Array<{
+    years: string;
+    title: string;
+    place: string | null;
+    text: string | null;
+  }> | null;
+  pathLink: {
+    label: string;
+    href: string;
+  } | null;
+  principlesHeader: {
+    label: string | null;
+    title: string | null;
+    description: string | null;
+  } | null;
+  principles: Array<{
+    title: string;
+    description: string | null;
+  }> | null;
+  toolkitHeader: {
+    label: string | null;
+    title: string | null;
+    description: string | null;
+  } | null;
+  skills: Array<string> | null;
+  tools: Array<{
+    tool:
+      | "adobe"
+      | "anthropic"
+      | "canva"
+      | "chromatic"
+      | "claude"
+      | "codex"
+      | "cursor"
+      | "figma"
+      | "framer"
+      | "github"
+      | "gsap"
+      | "hubspot"
+      | "illustrator"
+      | "indesign"
+      | "intercom"
+      | "jira"
+      | "linear"
+      | "lottiefiles"
+      | "lovable"
+      | "maze"
+      | "midjourney"
+      | "miro"
+      | "notion"
+      | "nuxt"
+      | "openai"
+      | "photoshop"
+      | "posthog"
+      | "react"
+      | "rive"
+      | "runway"
+      | "sanity"
+      | "shopify"
+      | "slack"
+      | "storybook"
+      | "supabase"
+      | "tailwind"
+      | "vercel"
+      | "vue"
+      | "warp"
+      | "webflow"
+      | "wix"
+      | "xcode";
+    description: string | null;
+  }> | null;
+  sideHeader: {
+    label: string | null;
+    title: string | null;
+    description: string | null;
+  } | null;
+  vanities: Array<{
+    name: string;
+    icon: "candle" | "hourglass" | "moth" | "rose" | "skull" | "watch" | null;
+    image: {
+      src: string | null;
+      alt: string | null;
+      lqip: string | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+    } | null;
+  }> | null;
+  sideLinks: Array<{
+    title: string;
+    description: string | null;
+    href: string;
+  }> | null;
+} | null;
+
+// Source: src/sanity/queries.ts
+// Variable: labPageQuery
+// Query: {  "page": *[_type == "labPage" && _id == "labPage"][0]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr) },  "experiments": *[_type == "lab"] | order(order asc){    "id": _id,    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),    "tag": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr),    category,    year,    url,    "note": select($locale == "en" => coalesce(note.en, note.fr), note.fr),    "ratio": media.ratio,    "cover": media.image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }  }}
+export type LabPageQueryResult = {
+  page: {
+    title: string | null;
+    intro: string | null;
+  } | null;
+  experiments: Array<{
+    id: string;
+    title: string;
+    tag: string | null;
+    category: "product" | "tool" | "visual" | null;
+    year: string | null;
+    url: string | null;
+    note: string | null;
+    ratio: "1 / 1" | "16 / 10" | "16 / 9" | "3 / 4" | "4 / 3" | "9 / 16" | null;
+    cover: {
+      src: string | null;
+      alt: string | null;
+      lqip: string | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+    } | null;
+  }>;
+};
+
+// Source: src/sanity/queries.ts
+// Variable: contactPageQuery
+// Query: {  "page": *[_type == "contactPage" && _id == "contactPage"][0]{    "askNeed": select($locale == "en" => coalesce(askNeed.en, askNeed.fr), askNeed.fr),    "needs": needs[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,    "askBudget": select($locale == "en" => coalesce(askBudget.en, askBudget.fr), askBudget.fr),    budget,    "when": when[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,    "askProject": select($locale == "en" => coalesce(askProject.en, askProject.fr), askProject.fr),    "askYou": select($locale == "en" => coalesce(askYou.en, askYou.fr), askYou.fr),    "bookingLabel": select($locale == "en" => coalesce(bookingLabel.en, bookingLabel.fr), bookingLabel.fr),    "faqHeader": faqHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) }  },  "faq": *[_type == "faq"] | order(order asc){ "id": _id, topic, "question": select($locale == "en" => coalesce(question.en, question.fr), question.fr), "answer": select($locale == "en" => coalesce(answer.en, answer.fr), answer.fr) }}
+export type ContactPageQueryResult = {
+  page: {
+    askNeed: string | null;
+    needs: Array<string> | null;
+    askBudget: string | null;
+    budget: {
+      min?: number;
+      max?: number;
+      step?: number;
+      from?: number;
+      to?: number;
+    } | null;
+    when: Array<string> | null;
+    askProject: string | null;
+    askYou: string | null;
+    bookingLabel: string | null;
+    faqHeader: {
+      label: string | null;
+      title: string | null;
+      description: string | null;
+    } | null;
+  } | null;
+  faq: Array<{
+    id: string;
+    topic: "after" | "start" | "work" | null;
+    question: string;
+    answer: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "blockquote" | "h3" | "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href?: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+  }>;
+};
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -3328,6 +4080,10 @@ declare global {
     '{\n  "projects": *[_type == "project" && defined(slug.current)] | order(order asc, year desc) {\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n},\n  "categories": *[_type == "category"] | order(order asc) { "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n}': ProjectsQueryResult;
     '*[_type == "project" && defined(slug.current)].slug.current': ProjectSlugsQueryResult;
     '*[_type == "project" && slug.current == $slug][0]{\n  ...{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n},\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  tools,\n  "meta": meta[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "value": select($locale == "en" => coalesce(value.en, value.fr), value.fr) },\n  "heroCover": coalesce(heroCover.asset->url, cover.asset->url),\n  "thumbnail": thumbnail{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  "liveLink": liveLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },\n  "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "media": media{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },\n  "chapters": chapters[]{\n    "id": _key,\n    "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr),\n    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n    "body": select($locale == "en" => coalesce(body.en, body.fr), body.fr),\n    "media": media[]{ kind, ratio, framed, scrollZoom, "caption": select($locale == "en" => coalesce(caption.en, caption.fr), caption.fr), "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr) } },\n    "figures": figures[]{ value, "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n    "chart": chart{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), unit, "points": points[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), value } }\n  },\n  "testimonial": testimonial->{ "quote": select($locale == "en" => coalesce(quote.en, quote.fr), quote.fr), name, "role": select($locale == "en" => coalesce(role.en, role.fr), role.fr), company, "avatar": avatar.asset->url },\n  "seo": seo{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "image": image.asset->url, noIndex },\n  "pagination": {\n    "previous": *[_type == "project" && defined(slug.current) && ((^.order != null && order < ^.order) || (^.order == null && year > ^.year))] | order(order desc, year asc)[0]{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n},\n    "next": *[_type == "project" && defined(slug.current) && ((^.order != null && order > ^.order) || (^.order == null && year < ^.year))] | order(order asc, year desc)[0]{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "summary": select($locale == "en" => coalesce(summary.en, summary.fr), summary.fr),\n  "slug": slug.current,\n  "href": "/projets/" + slug.current,\n  client,\n  "clientLogo": clientLogo.asset->url,\n  year,\n  featured,\n  "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr),\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "cover": cover{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  coverRatio,\n  "categories": categories[]->{ "label": select($locale == "en" => coalesce(title.en, title.fr), title.fr), swatch, "slug": slug.current, family, order }\n}\n  }\n}': ProjectQueryResult;
+    '*[_type == "servicesPage" && _id == "servicesPage"][0]{\n  "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n  "families": families[]{\n    anchor,\n    "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr),\n    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n    "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr),\n    "offers": offers[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), "details": details[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v }\n  },\n  "methodHeader": methodHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "methodSteps": methodSteps[]{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "formatsHeader": formatsHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "formats": formats[]{ "eyebrow": select($locale == "en" => coalesce(eyebrow.en, eyebrow.fr), eyebrow.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "faqHeader": faqHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "faq": faq[]{ "title": select($locale == "en" => coalesce(question.en, question.fr), question.fr), "content": select($locale == "en" => coalesce(answer.en, answer.fr), answer.fr) }\n}': ServicesPageQueryResult;
+    '*[_type == "aboutPage" && _id == "aboutPage"][0]{\n  heroVariant,\n  firstName,\n  lastName,\n  "claim": select($locale == "en" => coalesce(claim.en, claim.fr), claim.fr),\n  "bio": select($locale == "en" => coalesce(bio.en, bio.fr), bio.fr),\n  "statement": select($locale == "en" => coalesce(statement.en, statement.fr), statement.fr),\n  "portrait": portrait{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop },\n  "statementFoot": select($locale == "en" => coalesce(statementFoot.en, statementFoot.fr), statementFoot.fr),\n  "heroLink": heroLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },\n  "pathHeader": pathHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "pathSteps": pathSteps[]{ "years": select($locale == "en" => coalesce(years.en, years.fr), years.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "place": select($locale == "en" => coalesce(place.en, place.fr), place.fr), "text": select($locale == "en" => coalesce(text.en, text.fr), text.fr) },\n  "pathLink": pathLink{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), href },\n  "principlesHeader": principlesHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "principles": principles[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "toolkitHeader": toolkitHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "skills": skills[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n  "tools": tools[]{ tool, "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "sideHeader": sideHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) },\n  "vanities": vanities[]{ "name": select($locale == "en" => coalesce(name.en, name.fr), name.fr), icon, "image": image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop } },\n  "sideLinks": sideLinks[]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr), href }\n}': AboutPageQueryResult;
+    '{\n  "page": *[_type == "labPage" && _id == "labPage"][0]{ "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "intro": select($locale == "en" => coalesce(intro.en, intro.fr), intro.fr) },\n  "experiments": *[_type == "lab"] | order(order asc){\n    "id": _id,\n    "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr),\n    "tag": select($locale == "en" => coalesce(kind.en, kind.fr), kind.fr),\n    category,\n    year,\n    url,\n    "note": select($locale == "en" => coalesce(note.en, note.fr), note.fr),\n    "ratio": media.ratio,\n    "cover": media.image{ "src": asset->url, "alt": select($locale == "en" => coalesce(alt.en, alt.fr), alt.fr), "lqip": asset->metadata.lqip, "hotspot": hotspot, "crop": crop }\n  }\n}': LabPageQueryResult;
+    '{\n  "page": *[_type == "contactPage" && _id == "contactPage"][0]{\n    "askNeed": select($locale == "en" => coalesce(askNeed.en, askNeed.fr), askNeed.fr),\n    "needs": needs[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n    "askBudget": select($locale == "en" => coalesce(askBudget.en, askBudget.fr), askBudget.fr),\n    budget,\n    "when": when[]{ "v": select($locale == "en" => coalesce(@.en, @.fr), @.fr) }.v,\n    "askProject": select($locale == "en" => coalesce(askProject.en, askProject.fr), askProject.fr),\n    "askYou": select($locale == "en" => coalesce(askYou.en, askYou.fr), askYou.fr),\n    "bookingLabel": select($locale == "en" => coalesce(bookingLabel.en, bookingLabel.fr), bookingLabel.fr),\n    "faqHeader": faqHeader{ "label": select($locale == "en" => coalesce(label.en, label.fr), label.fr), "title": select($locale == "en" => coalesce(title.en, title.fr), title.fr), "description": select($locale == "en" => coalesce(description.en, description.fr), description.fr) }\n  },\n  "faq": *[_type == "faq"] | order(order asc){ "id": _id, topic, "question": select($locale == "en" => coalesce(question.en, question.fr), question.fr), "answer": select($locale == "en" => coalesce(answer.en, answer.fr), answer.fr) }\n}': ContactPageQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

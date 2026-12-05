@@ -15,7 +15,7 @@
     "seed": "node scripts/seed/build-seed.mjs && tar -czf sanity/seed.tar.gz -C sanity seed && sanity datasets import sanity/seed.tar.gz --dataset production --missing"
   },
   "dependencies": {
-    "@fhaaabile/fm-design-system": "^0.19.0",
+    "@fhaaabile/fm-design-system": "^0.20.0",
     "@phosphor-icons/react": "^2.1.10",
     "@sanity/client": "^8.17.0",
     "@sanity/icons": "^5.4.0",

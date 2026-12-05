@@ -8,6 +8,7 @@ import { writeFileSync } from 'node:fs';
 
 const fr = (text) => ({ _type: 'localeString', fr: text });
 const frText = (text) => ({ _type: 'localeText', fr: text });
+const head = (label, title, description) => ({ _type: 'object', label: fr(label), title: fr(title), ...(description ? { description: frText(description) } : {}) });
 let keyCount = 0;
 const key = () => `k${(keyCount++).toString(36).padStart(4, '0')}`;
 const keyed = (items) => items.map((item) => ({ _key: key(), ...item }));
@@ -149,20 +150,187 @@ const SERVICES = [
 }));
 
 // ---------- Lab ----------
+// Les trois premiers vont aussi sur l'accueil ; la page Lab les montre tous, filtrables par type.
 const LAB = [
-  ['aurora', 'Aurora — Identité animée', 'Animation', '2025', 'lime', '1 / 1'],
-  ['fable', 'Fable — Couvertures illustrées', 'Illustration', '2023', 'pink', '3 / 4'],
-  ['sundial', 'Sundial — Exploration UI', 'Exploration UI', '2024', 'blue', '4 / 3'],
-].map(([cover, title, kind, year, tone, ratio], i) => ({
+  ['aurora', 'Aurora — Identité animée', 'Animation', '2025', 'lime', '1 / 1', 'visual', 'Une graisse qui suit la lumière ambiante. Gardé pour les titres de ce site.'],
+  ['fable', 'Fable — Couvertures illustrées', 'Illustration', '2023', 'pink', '3 / 4', 'visual', 'Une page qui se tourne au rythme du lecteur. Le geste est resté, l’application non.'],
+  ['sundial', 'Sundial — Exploration UI', 'Exploration UI', '2024', 'blue', '4 / 3', 'product', 'La saisie en langage naturel fait gagner du temps, à condition de montrer ce qu’elle a compris.'],
+  ['kindred', 'Kindred — Place de marché', 'E-commerce', '2024', 'paper', '4 / 5', 'product', 'Ce que j’en ai tiré : un tunnel d’achat en trois écrans, repris depuis dans un projet client.'],
+  ['loop', 'Tokens en direct', 'Outil', '2025', 'ink', '3 / 2', 'tool', 'Un plugin qui pousse les tokens de Figma vers le code. Base du design system de ce site.'],
+  ['arc', 'Vanités animées', 'Illustration', '2026', 'pink', '4 / 5', 'visual', 'Sablier, bougie, rose : la série d’illustrations, mise en mouvement image par image.'],
+].map(([cover, title, kind, year, tone, ratio, category, note], i) => ({
   _id: `lab-${cover}`,
   _type: 'lab',
   title: fr(title),
   media: { _type: 'projectMedia', kind: 'image', image: image(cover, title), ratio, framed: false, scrollZoom: false },
   kind: fr(kind),
+  category,
+  note: frText(note),
   year,
   tone,
   order: i + 1,
 }));
+
+// ---------- Page Services ----------
+const offer = (title, description, details) => ({ _type: 'serviceOffer', _key: key(), title: fr(title), description: frText(description), details: keyed(details.map(fr)) });
+const SERVICES_PAGE = {
+  _id: 'servicesPage',
+  _type: 'servicesPage',
+  title: fr('Services : du produit à la marque'),
+  families: [
+    {
+      _type: 'serviceFamily',
+      _key: key(),
+      anchor: 'produit',
+      label: fr('Produit'),
+      title: fr('Des produits *clairs.*'),
+      description: frText('Pour les équipes produit qui ont besoin d’un designer senior, le temps d’un projet ou de quelques mois.'),
+      offers: [
+        offer('Diagnostic produit', 'Deux semaines pour savoir où le parcours perd des utilisateurs, et quoi corriger en premier.', ['Audit UX', 'Données', 'Entretiens', 'Plan priorisé']),
+        offer('Conception de produit', 'De la question de départ à l’interface livrée, testée avec de vraies personnes.', ['Discovery', 'Prototypes', 'Tests', 'Interfaces']),
+        offer('Design system', 'Des composants et des règles partagés entre le design et le code, documentés.', ['Tokens', 'Composants', 'Storybook', 'Gouvernance']),
+        offer('Renfort d’équipe', 'Un designer senior intégré à votre équipe produit, pour quelques mois.', ['Rituels', 'Revues', 'Mentorat']),
+      ],
+    },
+    {
+      _type: 'serviceFamily',
+      _key: key(),
+      anchor: 'marque',
+      label: fr('Marque et création'),
+      title: fr('Des marques qui *se retiennent.*'),
+      description: frText('Pour les fondateurs et les petites marques qui veulent une identité complète, du logo au site.'),
+      offers: [
+        offer('Identité visuelle', 'Un nom qui prend forme : logo, couleurs, lettres et règles d’usage.', ['Logo', 'Palette', 'Typographie', 'Charte']),
+        offer('Site vitrine', 'Un site qui porte la marque et se met à jour sans développeur.', ['Direction artistique', 'Maquettes', 'Framer ou Next.js']),
+        offer('Motion et illustration', 'Un logo qui s’anime, des illustrations qui donnent une voix à la marque.', ['Animation de logo', 'Illustrations', 'Icônes animées']),
+      ],
+    },
+  ],
+  methodHeader: head('Méthode', 'Cinq étapes, dans cet ordre.', 'La même méthode pour un produit ou une marque ; seule la part de chaque étape change.'),
+  methodSteps: keyed(
+    [
+      ['Comprendre', 'Entretiens, données, contraintes : poser le vrai problème avant de dessiner.'],
+      ['Explorer', 'Plusieurs pistes, vite, du papier au prototype. On garde celle qui tient.'],
+      ['Tester', 'De vraies personnes sur de vraies tâches. Ce qui ne marche pas part.'],
+      ['Livrer', 'Composants, spécifications et suivi avec l’équipe jusqu’à la mise en ligne.'],
+      ['Mesurer', 'Les indicateurs fixés au départ, relevés après la mise en ligne.'],
+    ].map(([label, description]) => ({ _type: 'methodStep', label: fr(label), description: frText(description) })),
+  ),
+  formatsHeader: head('Formats', 'Trois façons de travailler ensemble.'),
+  formats: keyed(
+    [
+      ['Mission', 'Un projet, un objectif', 'Périmètre, durée et budget fixés au départ. De deux semaines à quelques mois.'],
+      ['Renfort', 'Dans votre équipe', 'Deux à cinq jours par semaine, dans vos rituels et vos outils.'],
+      ['Forfait', 'Une marque clés en main', 'Identité et site livrés ensemble, avec un prix annoncé avant de commencer.'],
+    ].map(([eyebrow, title, description]) => ({ _type: 'format', eyebrow: fr(eyebrow), title: fr(title), description: frText(description) })),
+  ),
+  faqHeader: head('Questions', 'Avant de se lancer.'),
+  faq: keyed(
+    [
+      ['Travaillez-vous à distance ?', 'Oui, depuis Lyon, avec des ateliers sur place quand ils sont utiles.'],
+      ['Combien coûte un projet ?', 'Cela dépend du périmètre. Un diagnostic produit commence à deux semaines ; chaque proposition annonce son prix avant de démarrer.'],
+      ['Pouvez-vous reprendre un projet en cours ?', 'Oui. Les premiers jours servent à lire l’existant et à rencontrer l’équipe.'],
+      ['Qui livre le code ?', 'Votre équipe de développement, avec des composants et des spécifications prêts à intégrer. Pour un site vitrine, je peux livrer le site lui-même.'],
+    ].map(([question, answer]) => ({ _type: 'faqItem', question: fr(question), answer: frText(answer) })),
+  ),
+};
+
+// ---------- Page À propos ----------
+const ABOUT_PAGE = {
+  _id: 'aboutPage',
+  _type: 'aboutPage',
+  heroVariant: 'stage',
+  firstName: 'Fabien',
+  lastName: 'Michaud',
+  claim: fr('Interfaces sérieuses. *Idées qui dessinent.*'),
+  bio: frText('Designer produit et marque, depuis plus de dix ans. Derrière chaque écran, il y a une personne. *Je dessine pour elle.*'),
+  statement: frText('Je suis Fabien [portrait] designer produit. Je conçois ce qu’il faut faire, puis je lui donne *une forme* *qu’on retient.*'),
+  portrait: image('portrait', 'Portrait de Fabien'),
+  statementFoot: fr('Plus de dix ans · produit, marque, illustration, motion'),
+  heroLink: { _type: 'link', label: fr('Voir les projets'), href: '/projets' },
+  pathHeader: head('Parcours', 'Du graphisme au produit.'),
+  pathSteps: keyed(
+    [
+      ['Au début', 'Graphiste et illustrateur', 'Indépendant', 'Identités, affiches, illustrations : le goût de la forme avant celui des interfaces.'],
+      ['Avant', 'Designer produit', 'Équipes produit et agences', 'Applications, sites et identités pour la banque, la santé et les médias.'],
+      ['Aujourd’hui', 'Designer produit senior', 'Éditeur SaaS', 'Produit, design system et marque d’un logiciel pour le commerce.'],
+    ].map(([years, title, place, text]) => ({ _type: 'pathStep', years: fr(years), title: fr(title), place: fr(place), text: frText(text) })),
+  ),
+  pathLink: { _type: 'link', label: fr('CV et LinkedIn'), href: 'https://www.linkedin.com' },
+  principlesHeader: head('Philosophie', 'Ce qui guide chaque projet.'),
+  principles: keyed(
+    [
+      ['Comprendre avant de dessiner.', 'Les bonnes questions font gagner plus de temps que les bons pixels.'],
+      ['Une interface claire est une marque qu’on respecte.', 'Le produit et l’identité parlent la même langue, ou aucune des deux ne porte.'],
+      ['Tester tôt, mesurer après.', 'Une idée ne vaut que confrontée aux vrais usages.'],
+      ['Le détail, quand l’essentiel est en place.', 'Un état vide, une erreur, une attente : c’est là que la confiance se gagne.'],
+    ].map(([title, description]) => ({ _type: 'principle', title: fr(title), description: frText(description) })),
+  ),
+  toolkitHeader: head('Compétences et outils', 'Ce qu’il y a dans la trousse.'),
+  skills: keyed(['Stratégie produit', 'Recherche utilisateur', 'Parcours utilisateurs', 'UX / UI design', 'Design systems', 'Prototypage', 'Direction artistique', 'Interaction design', 'Accessibilité', 'Design sprint', 'No code', 'Illustration'].map(fr)),
+  tools: keyed(
+    [
+      ['figma', 'Design & prototypage'],
+      ['framer', 'Sites & interactions'],
+      ['illustrator', 'Illustration vectorielle'],
+      ['photoshop', 'Retouche & composition'],
+      ['indesign', 'Édition & mise en page'],
+      ['canva', 'Visuels de communication'],
+      ['notion', 'Documentation'],
+      ['github', 'Code & revues'],
+      ['claude', 'Exploration & prototypes'],
+      ['slack', 'Collaboration'],
+    ].map(([tool, description]) => ({ _type: 'aboutPageTool', tool, description: fr(description) })),
+  ),
+  sideHeader: head('À côté', 'Ce qui nourrit le reste.', 'Une série de vanités, entre memento mori et graphisme.'),
+  vanities: keyed(
+    [
+      ['Sablier', 'hourglass'],
+      ['Rose', 'rose'],
+      ['Bougie', 'candle'],
+      ['Crâne', 'skull'],
+      ['Montre à gousset', 'watch'],
+      ['Phalène', 'moth'],
+    ].map(([name, icon]) => ({ _type: 'vanity', name: fr(name), icon })),
+  ),
+  sideLinks: keyed(
+    [
+      ['Le Lab', 'Prototypes, outils et petites choses animées, chaque mois.', '/lab'],
+      ['Ce site', 'Son design system est public : composants, règles et décisions.', 'https://github.com/Fhaaabile'],
+    ].map(([title, description, href]) => ({ _type: 'sideLink', title: fr(title), description: fr(description), href })),
+  ),
+};
+
+// ---------- Page Lab ----------
+const LAB_PAGE = {
+  _id: 'labPage',
+  _type: 'labPage',
+  title: fr('Lab'),
+  intro: frText('Essayer avant d’en avoir besoin. Prototypes, outils et petites choses animées : ce qui marche ici finit souvent dans un projet client.'),
+};
+
+// ---------- Page Contact et questions fréquentes ----------
+const CONTACT_PAGE = {
+  _id: 'contactPage',
+  _type: 'contactPage',
+  askNeed: fr('Bonjour. Vous avez *quelque chose* en tête ?'),
+  needs: keyed(['Un produit', 'Une marque', 'Les deux', 'Je ne sais pas encore'].map(fr)),
+  askBudget: fr('Une *fourchette*, et pour quand ?'),
+  budget: { _type: 'object', min: 2000, max: 40000, step: 1000, from: 6000, to: 15000 },
+  when: keyed(['Dès que possible', 'Ce trimestre', 'Plus tard'].map(fr)),
+  askProject: fr('Racontez-moi *le projet.*'),
+  askYou: fr('Et *vous*, c’est ?'),
+  bookingLabel: fr('Réserver un appel de 20 min'),
+  faqHeader: head('Questions fréquentes', 'Avant de se lancer.', 'Les réponses aux questions qu’on me pose le plus souvent.'),
+};
+
+const FAQ = [
+  ['start', 'De quoi avez-vous besoin pour commencer ?', 'D’un problème à résoudre plus que d’une solution : vos objectifs, vos contraintes, ce que vous savez déjà de vos utilisateurs. Un premier appel de vingt minutes suffit pour cadrer.'],
+  ['start', 'Combien de temps dure un projet ?', 'Deux semaines pour un audit UX, six à douze semaines pour une refonte produit, et un accompagnement au long cours se compte en mois. Le planning se cale après le premier atelier.'],
+  ['work', 'Travaillez-vous avec nos développeurs ?', 'Oui, dès le début. Les composants et les tokens sont pensés pour le code, et je reste disponible pendant l’intégration pour arbitrer les détails.'],
+  ['work', 'Et si nous avons déjà un design system ?', 'Tant mieux : on part de l’existant. J’audite ce qui tient, ce qui manque, et je fais évoluer la bibliothèque sans tout casser.'],
+  ['after', 'Que se passe-t-il après la mise en ligne ?', 'On mesure. Les premiers retours d’usage décident de la suite : ajustements, nouvelles fonctionnalités ou passage de relais à votre équipe, documentation à l’appui.'],
+].map(([topic, question, answer], i) => ({ _id: `faq-${i + 1}`, _type: 'faq', topic, question: fr(question), answer: blocks(answer), order: i + 1 }));
 
 // ---------- Réglages ----------
 const SETTINGS = {
@@ -184,7 +352,6 @@ const SETTINGS = {
 
 
 // ---------- Accueil ----------
-const head = (label, title, description) => ({ _type: 'object', label: fr(label), title: fr(title), ...(description ? { description: frText(description) } : {}) });
 const HOME = {
   _id: 'home',
   _type: 'home',
@@ -311,6 +478,6 @@ const HOME = {
   ]),
 };
 
-const docs = [SETTINGS, HOME, ...CATEGORIES, ...TESTIMONIALS, ...PROJECTS, ...SERVICES, ...LAB];
+const docs = [SETTINGS, HOME, SERVICES_PAGE, ABOUT_PAGE, LAB_PAGE, CONTACT_PAGE, ...CATEGORIES, ...TESTIMONIALS, ...PROJECTS, ...SERVICES, ...LAB, ...FAQ];
 writeFileSync(new URL('../../sanity/seed/data.ndjson', import.meta.url), docs.map((d) => JSON.stringify(d)).join('\n') + '\n');
 console.log(`✓ sanity/seed/data.ndjson : ${docs.length} documents`);

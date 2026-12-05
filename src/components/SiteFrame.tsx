@@ -35,11 +35,12 @@ export function useSettings(): Settings | null {
   return useContext(SiteContext);
 }
 
-/** Forme repliée de l'assistant selon la page : rond d'arrivée sur l'accueil (D-089), rien sur les pages projets (D-078). */
-function assistantCollapsed(pathname: string): 'orb' | 'pill' | 'none' {
-  if (pathname === '/') return 'orb';
-  if (pathname.startsWith('/projets')) return 'none';
-  return 'pill';
+/**
+ * Forme repliée de l'assistant selon la page, comme dans les pages du design system : rond d'arrivée sur l'accueil
+ * (D-089), rien ailleurs (pages projets D-078, Services, À propos, Lab, Contact et 404 D-130).
+ */
+function assistantCollapsed(pathname: string): 'orb' | 'none' {
+  return pathname === '/' ? 'orb' : 'none';
 }
 
 /**
@@ -57,7 +58,7 @@ export function SiteFrame({ settings, children }: { settings: Settings | null; c
   );
 }
 
-function useBasics() {
+export function useBasics() {
   const settings = useSettings();
   return useMemo(() => {
     const email = clean(settings?.email) ?? SITE.email;
@@ -80,6 +81,7 @@ function useBasics() {
       socials,
       disciplines: list(settings?.disciplines),
       timeZone: clean(settings?.timeZone) ?? 'Europe/Paris',
+      city: clean(settings?.city) ?? undefined,
       booking: clean(settings?.bookingUrl) ?? undefined,
     };
   }, [settings]);
