@@ -5,7 +5,7 @@ import { HelpCircleIcon } from '@sanity/icons/HelpCircle';
 import { TagIcon } from '@sanity/icons/Tag';
 import { WrenchIcon } from '@sanity/icons/Wrench';
 import { defineArrayMember, defineField, defineType } from 'sanity';
-import { CATEGORY_FAMILIES, ICONS, PICTOS, SWATCHES, TONES } from '../../lib/options';
+import { CATEGORY_FAMILIES, FAQ_TOPICS, ICONS, LAB_CATEGORIES, PICTOS, SWATCHES, TONES } from '../../lib/options';
 
 const order = defineField({ name: 'order', title: 'Ordre', description: 'Du plus petit au plus grand.', type: 'number' });
 const byOrder = [{ title: 'Ordre', name: 'order', by: [{ field: 'order', direction: 'asc' as const }] }];
@@ -36,7 +36,9 @@ export const lab = defineType({
   fields: [
     defineField({ name: 'title', title: 'Titre', type: 'localeString', validation: (r) => r.required() }),
     defineField({ name: 'media', title: 'Média', type: 'projectMedia', validation: (r) => r.required() }),
-    defineField({ name: 'kind', title: 'Type', type: 'localeString', description: 'Illustration, Animation, Exploration UI…' }),
+    defineField({ name: 'kind', title: 'Étiquette', type: 'localeString', description: 'Illustration, Animation, Exploration UI…' }),
+    defineField({ name: 'category', title: 'Filtre de la page Lab', type: 'string', options: { list: LAB_CATEGORIES, layout: 'radio' } }),
+    defineField({ name: 'note', title: 'Ce que j’en ai tiré', description: 'Sous la carte, sur la page Lab.', type: 'localeText' }),
     defineField({ name: 'year', title: 'Année', type: 'string', validation: (r) => r.regex(/^\d{4}$/, { name: 'année' }) }),
     defineField({ name: 'tone', title: 'Couleur de la carte', type: 'string', options: { list: TONES } }),
     defineField({ name: 'url', title: 'Lien', description: 'Dribbble, Behance, prototype…', type: 'url' }),
@@ -102,12 +104,7 @@ export const faq = defineType({
       title: 'Thème',
       type: 'string',
       options: {
-        list: [
-          { title: 'Collaboration', value: 'collaboration' },
-          { title: 'Méthode', value: 'process' },
-          { title: 'Tarifs et délais', value: 'pricing' },
-          { title: 'Assistant', value: 'assistant' },
-        ],
+        list: FAQ_TOPICS,
       },
     }),
     order,

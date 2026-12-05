@@ -74,7 +74,7 @@ export const homeQuery = defineQuery(`*[_id == "home"][0]{
   "portfolio": portfolio[]{ "image": ${image('image')}, ratio },
   "skillRows": skillRows[]{ "items": items[]{ "label": ${t('label')}, tone } }.items,
   "labHeader": ${head('labHeader')},
-  "lab": *[_type == "lab"] | order(order asc){ "title": ${t('title')}, "kind": ${t('kind')}, year, tone, url, "media": media{ kind, ratio, "image": ${image('image')}, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": ${t('label')} } } },
+  "lab": *[_type == "lab"] | order(order asc)[0...3]{ "title": ${t('title')}, "kind": ${t('kind')}, year, tone, url, "media": media{ kind, ratio, "image": ${image('image')}, "video": video{ "src": file.asset->url, "poster": poster.asset->url, "label": ${t('label')} } } },
   "labNotes": labNotes[]{ "eyebrow": ${t('eyebrow')}, "title": ${t('title')}, "description": ${t('description')}, tone, illustration, href },
   "convictionsHeader": ${head('convictionsHeader')},
   "manifesto": manifesto[]{ "title": ${t('title')}, "description": ${t('description')} },
@@ -131,4 +131,77 @@ export const projectQuery = defineQuery(`*[_type == "project" && slug.current ==
     "previous": *[_type == "project" && defined(slug.current) && ((^.order != null && order < ^.order) || (^.order == null && year > ^.year))] | order(order desc, year asc)[0]${card},
     "next": *[_type == "project" && defined(slug.current) && ((^.order != null && order > ^.order) || (^.order == null && year < ^.year))] | order(order asc, year desc)[0]${card}
   }
+}`);
+
+/** Lien (objet `link`) : libellé dans la langue demandée, adresse. */
+const linkTo = (field: string) => `${field}{ "label": ${t('label')}, href }`;
+
+export const servicesPageQuery = defineQuery(`*[_type == "servicesPage" && _id == "servicesPage"][0]{
+  "title": ${t('title')},
+  "families": families[]{
+    anchor,
+    "label": ${t('label')},
+    "title": ${t('title')},
+    "description": ${t('description')},
+    "offers": offers[]{ "title": ${t('title')}, "description": ${t('description')}, "details": ${tList('details')} }
+  },
+  "methodHeader": ${head('methodHeader')},
+  "methodSteps": methodSteps[]{ "label": ${t('label')}, "description": ${t('description')} },
+  "formatsHeader": ${head('formatsHeader')},
+  "formats": formats[]{ "eyebrow": ${t('eyebrow')}, "title": ${t('title')}, "description": ${t('description')} },
+  "faqHeader": ${head('faqHeader')},
+  "faq": faq[]{ "title": ${t('question')}, "content": ${t('answer')} }
+}`);
+
+export const aboutPageQuery = defineQuery(`*[_type == "aboutPage" && _id == "aboutPage"][0]{
+  heroVariant,
+  firstName,
+  lastName,
+  "claim": ${t('claim')},
+  "bio": ${t('bio')},
+  "statement": ${t('statement')},
+  "portrait": ${image('portrait')},
+  "statementFoot": ${t('statementFoot')},
+  "heroLink": ${linkTo('heroLink')},
+  "pathHeader": ${head('pathHeader')},
+  "pathSteps": pathSteps[]{ "years": ${t('years')}, "title": ${t('title')}, "place": ${t('place')}, "text": ${t('text')} },
+  "pathLink": ${linkTo('pathLink')},
+  "principlesHeader": ${head('principlesHeader')},
+  "principles": principles[]{ "title": ${t('title')}, "description": ${t('description')} },
+  "toolkitHeader": ${head('toolkitHeader')},
+  "skills": ${tList('skills')},
+  "tools": tools[]{ tool, "description": ${t('description')} },
+  "sideHeader": ${head('sideHeader')},
+  "vanities": vanities[]{ "name": ${t('name')}, icon, "image": ${image('image')} },
+  "sideLinks": sideLinks[]{ "title": ${t('title')}, "description": ${t('description')}, href }
+}`);
+
+export const labPageQuery = defineQuery(`{
+  "page": *[_type == "labPage" && _id == "labPage"][0]{ "title": ${t('title')}, "intro": ${t('intro')} },
+  "experiments": *[_type == "lab"] | order(order asc){
+    "id": _id,
+    "title": ${t('title')},
+    "tag": ${t('kind')},
+    category,
+    year,
+    url,
+    "note": ${t('note')},
+    "ratio": media.ratio,
+    "cover": ${image('media.image')}
+  }
+}`);
+
+export const contactPageQuery = defineQuery(`{
+  "page": *[_type == "contactPage" && _id == "contactPage"][0]{
+    "askNeed": ${t('askNeed')},
+    "needs": ${tList('needs')},
+    "askBudget": ${t('askBudget')},
+    budget,
+    "when": ${tList('when')},
+    "askProject": ${t('askProject')},
+    "askYou": ${t('askYou')},
+    "bookingLabel": ${t('bookingLabel')},
+    "faqHeader": ${head('faqHeader')}
+  },
+  "faq": *[_type == "faq"] | order(order asc){ "id": _id, topic, "question": ${t('question')}, "answer": ${t('answer')} }
 }`);
