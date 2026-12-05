@@ -227,7 +227,7 @@ const SERVICES_PAGE = {
   faqHeader: head('Questions', 'Avant de se lancer.'),
   faq: keyed(
     [
-      ['Travaillez-vous à distance ?', 'Oui, depuis Lyon, avec des ateliers sur place quand ils sont utiles.'],
+      ['Travaillez-vous à distance ?', 'Oui, avec des ateliers sur place quand ils sont utiles.'],
       ['Combien coûte un projet ?', 'Cela dépend du périmètre. Un diagnostic produit commence à deux semaines ; chaque proposition annonce son prix avant de démarrer.'],
       ['Pouvez-vous reprendre un projet en cours ?', 'Oui. Les premiers jours servent à lire l’existant et à rencontrer l’équipe.'],
       ['Qui livre le code ?', 'Votre équipe de développement, avec des composants et des spécifications prêts à intégrer. Pour un site vitrine, je peux livrer le site lui-même.'],
