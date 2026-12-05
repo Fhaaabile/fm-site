@@ -4,6 +4,7 @@ import './site.css';
 import type { ReactNode } from 'react';
 import { draftMode } from 'next/headers';
 import { VisualEditing } from 'next-sanity/visual-editing';
+import { DraftModeTools } from '@/components/DraftModeTools';
 import { SiteFrame } from '@/components/SiteFrame';
 import { isSettings } from '@/sanity/clean';
 import { SanityLive, load } from '@/sanity/live';
@@ -18,16 +19,23 @@ export const revalidate = 300;
 
 /**
  * Pages du site : fournisseurs du design system (gabarit SiteProviders), réglages lus dans Sanity, mise à jour en direct
- * des contenus publiés et, en mode brouillon (aperçu du studio), repères cliquables sur chaque texte.
+ * des contenus publiés et, en mode brouillon : repères cliquables sur chaque texte dans l'Aperçu du studio, notification
+ * « Aperçu des brouillons » ailleurs (DraftModeTools).
  */
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const data = await load<SettingsQueryResult>(settingsQuery, { locale: 'fr' });
   const { isEnabled: draft } = await draftMode();
   return (
     <>
-      <SiteFrame settings={isSettings(data) ? data : null}>{children}</SiteFrame>
+      <SiteFrame settings={isSettings(data) ? data : null}>
+        {children}
+        {draft && (
+          <DraftModeTools>
+            <VisualEditing />
+          </DraftModeTools>
+        )}
+      </SiteFrame>
       <SanityLive />
-      {draft && <VisualEditing />}
     </>
   );
 }
