@@ -1,6 +1,7 @@
 'use client';
 
 import { ContactTemplate, type ContactBriefAnswers, type TemplateSectionHeader } from '@fhaaabile/fm-design-system';
+import { useRef } from 'react';
 import { PortableText } from 'next-sanity';
 import { SiteFooter, useBasics, useChrome } from '@/components/SiteFrame';
 import { emphasis, slug } from '@/lib/emphasis';
@@ -14,15 +15,25 @@ const options = (labels: (string | null)[] | null | undefined) => list(labels).m
 const euros = (n: number) => `${n.toLocaleString('fr-FR')} €`;
 
 /**
- * Contact (gabarit `ContactTemplate` du design system, D-130), rempli par Sanity. Le brief s'envoie pour l'instant par
- * la messagerie du visiteur (un e-mail prérempli) ; l'envoi direct viendra avec le formulaire du site.
+ * Contact (gabarit `ContactTemplate` du design system, D-130), rempli par Sanity. `direct` : le site envoie le brief
+ * lui-même (route /api/contact, Resend) ; sinon, tant que Resend n'est pas réglé, il ouvre la messagerie du visiteur
+ * avec un e-mail prérempli. Un échec d'envoi remonte au gabarit, qui affiche son message d'erreur.
  */
-export function ContactView({ data }: { data: ContactPageQueryResult }) {
+export function ContactView({ data, direct }: { data: ContactPageQueryResult; direct: boolean }) {
   const chrome = useChrome();
   const b = useBasics();
   const page = data.page;
   const budget = clean(page?.budget);
-  const submit = (a: ContactBriefAnswers) => {
+  const startedAt = useRef(Date.now());
+  const send = async (a: ContactBriefAnswers) => {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...a, startedAt: startedAt.current }),
+    });
+    if (!response.ok) throw new Error(`Contact : ${response.status}`);
+  };
+  const compose = (a: ContactBriefAnswers) => {
     const body = [`Besoin : ${a.needLabel}`, `Budget : ${euros(a.budget[0])} à ${euros(a.budget[1])}, ${a.whenLabel.toLowerCase()}`, '', a.project, '', `${a.name} · ${a.email}`].join('\n');
     window.location.href = `mailto:${b.email}?subject=${encodeURIComponent(`Projet : ${a.needLabel}`)}&body=${encodeURIComponent(body)}`;
   };
@@ -44,8 +55,8 @@ export function ContactView({ data }: { data: ContactPageQueryResult }) {
           email: b.email,
           booking: b.booking && page?.bookingLabel ? { label: page.bookingLabel, href: b.booking } : undefined,
         },
-        onSubmit: submit,
-        success: { title: 'Votre message est prêt', description: 'Votre messagerie s’ouvre avec le brief : il ne reste qu’à l’envoyer.' },
+        onSubmit: direct ? send : compose,
+        success: direct ? undefined : { title: 'Votre message est prêt', description: 'Votre messagerie s’ouvre avec le brief : il ne reste qu’à l’envoyer.' },
       }}
       faq={
         faq.length
